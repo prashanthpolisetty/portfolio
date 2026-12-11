@@ -3,682 +3,292 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Polisetty Prashanth | AI &amp; ML Engineer | Full-Stack &amp; GenAI Developer</title>
-  <meta name="description" content="Final-year Computer Science (AI &amp; ML) student building RAG applications, agentic workflows and Python backends with FastAPI and LangChain. Deployed a live RAG chatbot and a meeting-minutes app. Built PayPilot-AI for the Razorpay Buildathon and a hybrid LLM hallucination detection and mitigation system.">
-  <meta name="keywords" content="Polisetty Prashanth, AI Engineer, Machine Learning, Generative AI, LangChain, RAG, Python, FastAPI, PayPilot-AI">
+  <title>Polisetty Prashanth | AI Engineer &amp; Python Developer</title>
+  <meta name="description" content="Portfolio of Polisetty Prashanth, an AI engineer and Python developer building retrieval-augmented generation, LLM verification, and backend systems in Hyderabad, India.">
   <meta name="author" content="Polisetty Prashanth">
-  <meta name="theme-color" content="#0B1220">
-
-  <!-- Open Graph / Twitter (link previews on LinkedIn, WhatsApp, Slack) -->
-  <meta property="og:title" content="Polisetty Prashanth | AI &amp; ML Engineer">
-  <meta property="og:description" content="Final-year Computer Science (AI &amp; ML) student building RAG applications, agentic workflows and Python backends with FastAPI and LangChain. Deployed a live RAG chatbot and a meeting-minutes app. Built PayPilot-AI for the Razorpay Buildathon and a hybrid LLM hallucination detection and mitigation system.">
+  <meta name="theme-color" content="#09090B">
+  <meta property="og:title" content="Polisetty Prashanth | AI Engineer &amp; Python Developer">
+  <meta property="og:description" content="AI engineering, Generative AI, RAG, and Python backend projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio-cyan-rho-91.vercel.app/">
-  <meta property="og:image" content="https://portfolio-cyan-rho-91.vercel.app/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Polisetty Prashanth - AI / ML Engineer">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Polisetty Prashanth | AI &amp; ML Engineer">
-  <meta name="twitter:description" content="Final-year Computer Science (AI &amp; ML) student building RAG applications, agentic workflows and Python backends with FastAPI and LangChain. Deployed a live RAG chatbot and a meeting-minutes app. Built PayPilot-AI for the Razorpay Buildathon and a hybrid LLM hallucination detection and mitigation system.">
-  <meta name="twitter:image" content="https://portfolio-cyan-rho-91.vercel.app/og.png">
-
+  <meta property="og:image" content="https://portfolio-cyan-rho-91.vercel.app/assets/profile.jpg">
+  <link rel="canonical" href="https://portfolio-cyan-rho-91.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="shortcut icon" href="/favicon.svg">
-
-  <!-- Google Fonts: only the weights the site actually uses -->
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/upgrade.css"><!-- override layer: keep AFTER style.css -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Polisetty Prashanth",
+    "jobTitle": "AI Engineer",
+    "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "India"},
+    "url": "https://portfolio-cyan-rho-91.vercel.app/",
+    "sameAs": ["https://github.com/prashanthpolisetty", "https://linkedin.com/in/polisetty-prashanth-5440b5298"]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to content</a>
-
-  <!-- Background -->
-  <div class="background-effects">
-    <canvas id="bgCanvas" class="bg-neural-canvas"></canvas>
-    <div class="glow-orb glow-1"></div>
-    <div class="glow-orb glow-2"></div>
-    <div class="glow-orb glow-3"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <!-- Sticky Navbar -->
-  <header class="navbar-wrapper" id="navbar">
-    <nav class="nav-container" aria-label="Primary">
-      <a href="/#hero" class="brand-logo">
-        <img src="/favicon.svg" alt="" class="brand-icon" width="28" height="28">
-        <span class="code-bracket">&lt;</span>
-        <span class="brand-name">P.Prashanth</span>
-        <span class="code-bracket">/&gt;</span>
-      </a>
-
-      <!-- Desktop Nav Menu -->
-      <ul class="nav-links">
-        <li><a href="/#about" class="nav-item">About</a></li>
-        <li><a href="/#skills" class="nav-item">Skills</a></li>
-        <li><a href="/#projects" class="nav-item">Projects</a></li>
-        <li><a href="/#experience" class="nav-item">Experience</a></li>
-        <li><a href="/#terminal" class="nav-item">Terminal</a></li>
-        <li><a href="/#contact" class="nav-item">Contact</a></li>
-      </ul>
-
-      <!-- Action Buttons -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar" id="navbar">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="/#hero" aria-label="Prashanth, back to top">Prashanth<span>.</span></a>
+      <button class="nav-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="/#hero" class="nav-link active">Home</a>
+        <a href="/#projects" class="nav-link">Projects</a>
+        <a href="/#experience" class="nav-link">Experience</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </div>
       <div class="nav-actions">
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-controls="mobileMenu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
         </button>
       </div>
     </nav>
-
-    <!-- Mobile Dropdown -->
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="/#about" class="mobile-nav-link">About</a>
-      <a href="/#skills" class="mobile-nav-link">Skills</a>
-      <a href="/#projects" class="mobile-nav-link">Projects</a>
-      <a href="/#experience" class="mobile-nav-link">Experience</a>
-      <a href="/#terminal" class="mobile-nav-link">Terminal</a>
-      <a href="/#contact" class="mobile-nav-link">Contact</a>
-    </div>
   </header>
 
-  <main>
-    <!-- Hero Section
-         NOTE: upgrade.css staggers the entrance of the 6 direct children of
-         .hero-container (badge, h1, typed line, description, CTAs, icons).
-         If you add or remove a child, update the :nth-child delays there. -->
-    <section id="hero" class="hero-section">
-      <div class="container hero-container">
-
-        <div class="badge-status">
-          <span class="status-pulse"></span>
-          <span>Available for AI / Full-Stack Roles</span>
-        </div>
-
-        <h1 class="hero-title">
-          <img class="hero-profile-photo" src="/assets/profile.jpg" alt="Portrait of Prashanth Polisetty" width="112" height="112" fetchpriority="high">
-          <span class="hero-name">Polisetty Prashanth</span>
-          <span class="hero-role">AI / ML Engineer &mdash; GenAI, RAG &amp; Python backends</span>
-        </h1>
-
-        <div class="hero-subtitle">
-          <span>Building </span>
-          <span class="typing-text" id="typingText">Autonomous GenAI &amp; RAG Systems</span>
-          <span class="cursor-blink">|</span>
-        </div>
-
-        <p class="hero-description">
-          Final-year Computer Science (AI &amp; ML) student building RAG applications, agentic workflows and Python backends with FastAPI and LangChain. Deployed a live RAG chatbot and a meeting-minutes app. Built PayPilot-AI for the Razorpay Buildathon and a hybrid LLM hallucination detection and mitigation system.
-        </p>
-
-        <!-- Primary actions for visitors exploring work or getting in touch. -->
-        <div class="hero-cta-group">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-rocket"></i>
-            <span>Explore Projects</span>
-          </a>
-          <a href="#contact" class="btn btn-outline">
-            <i class="fa-solid fa-envelope"></i>
-            <span>Contact Me</span>
-          </a>
-        </div>
-
-        <!-- Profile links (icon row) -->
-        <div class="hero-stats-bar">
-          <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer" class="stat-pill" title="GitHub" aria-label="GitHub profile">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer" class="stat-pill" title="LinkedIn" aria-label="LinkedIn profile">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer" class="stat-pill" title="LeetCode" aria-label="LeetCode profile">
-            <i class="fa-solid fa-code"></i>
-          </a>
-          <a href="mailto:polisheetyprashanth246@gmail.com" class="stat-pill" title="Email" aria-label="Send an email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">Who I Am</span>
-          <h2 class="section-title">About Me</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <!-- <blockquote class="principle">
-          <span class="principle-propose">AI proposes and reasons;</span>
-          <span class="principle-authorize">deterministic backends authorize and execute.</span>
-        </blockquote> -->
-
-        <div class="about-grid about-grid-4">
-          <div class="about-card glass-card">
-            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
-            <h3>Generative AI &amp; RAG</h3>
-            <p>
-              Build retrieval-augmented generation apps and LLM-powered agent workflows with LangChain and CrewAI, using Pydantic-validated outputs with Gemini, Groq and Llama 3.1. Built a hallucination detection and mitigation system combining self-consistency, NLI-based evidence verification and an XGBoost risk classifier.
-            </p>
+  <main id="main-content">
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="availability"><span></span>Available for Internships &amp; Full-Time Opportunities</div>
+          <h1>Hi, I'm Prashanth.</h1>
+          <p class="hero-role">AI Engineer &amp; Python Developer</p>
+          <p class="hero-description">I build AI applications that retrieve information, verify LLM-generated answers and automate real-world workflows. My work focuses on Generative AI, retrieval-augmented generation and Python backend systems.</p>
+          <p class="hero-meta">Final-year CSE (AI &amp; ML) student · Hyderabad, India</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View My Work <span aria-hidden="true">→</span></a>
           </div>
-
-          <div class="about-card glass-card">
-            <div class="card-icon"><i class="fa-solid fa-server"></i></div>
-            <h3>Deterministic Backends</h3>
-            <p>
-              Backend services with FastAPI, Flask, PostgreSQL and ChromaDB, including server-side payment-signature validation and fixed safety limits in PayPilot-AI.
-            </p>
+          <div class="social-links" aria-label="Professional profiles">
+            <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+            <a href="mailto:polisheetyprashanth246@gmail.com">Email</a>
           </div>
-
-          <div class="about-card glass-card">
-            <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
-            <h3>Deployed Apps</h3>
-            <p>
-              RAG chatbot is live on Streamlit Cloud. Meeting-minutes app is live on Render. PayPilot-AI was built for the Razorpay Buildathon (Track 01). Also built a hybrid LLM hallucination detection and mitigation system.
-            </p>
+        </div>
+        <div class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="/assets/profile.jpg" alt="Portrait of Polisetty Prashanth" width="720" height="900" fetchpriority="high">
           </div>
-
-          <div class="about-card glass-card">
-            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
-            <h3>Competitive Coding &amp; DSA</h3>
-            <p>
-              Consistent problem-solver on <a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer" class="inline-link">LeetCode</a> focusing on Arrays, Binary Search, Hash Tables, Two Pointers, Dynamic Programming, and advanced SQL queries using Java and Python.
-            </p>
-          </div>
+          <div class="portrait-caption"><span>Hyderabad, India</span><span>AI / ML · 2027</span></div>
         </div>
       </div>
     </section>
 
-
-    <!-- Skills Section -->
-    <section id="skills" class="section bg-card-dark">
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">Technical Proficiency</span>
-          <h2 class="section-title">Skills &amp; Ecosystem</h2>
-          <div class="section-line"></div>
+        <div class="section-heading">
+          <div><span class="eyebrow">Selected work</span><h2>Featured Projects</h2></div>
+          <p>Production-minded AI systems with verified repositories and live demos where available.</p>
         </div>
-
-        <div class="skills-wrapper">
-          <!-- Skill Category 1 -->
-          <div class="skill-category glass-card">
-            <div class="category-header">
-              <i class="fa-solid fa-wand-magic-sparkles text-indigo"></i>
-              <h3>Generative AI &amp; LLMs</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="tag">LangChain</span>
-              <span class="tag">CrewAI</span>
-              <span class="tag">RAG Architecture</span>
-              <span class="tag">Llama 3.1</span>
-              <span class="tag">Google Gemini API</span>
-              <span class="tag">Sentence Transformers</span>
-              <span class="tag">NLI Verification (DeBERTa-v3)</span>
-              <span class="tag">Hallucination Detection</span>
-              <span class="tag">Vector Search</span>
-              <span class="tag">Prompt Engineering (CoT/Few-Shot)</span>
-            </div>
-          </div>
-
-          <!-- Skill Category 2 -->
-          <div class="skill-category glass-card">
-            <div class="category-header">
-              <i class="fa-solid fa-database text-cyan"></i>
-              <h3>Backend &amp; Databases</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="tag">FastAPI</span>
-              <span class="tag">Flask</span>
-              <span class="tag">ChromaDB</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Pydantic</span>
-              <span class="tag">RESTful APIs</span>
-              <span class="tag">Razorpay API Integration</span>
-            </div>
-          </div>
-
-          <!-- Skill Category 3 -->
-          <div class="skill-category glass-card">
-            <div class="category-header">
-              <i class="fa-solid fa-code text-purple"></i>
-              <h3>Languages &amp; Core CS</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Java</span>
-              <span class="tag">JavaScript (ES6+)</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">SQL</span>
-              <span class="tag">HTML5 / CSS3</span>
-              <span class="tag">Data Structures &amp; Algorithms</span>
-            </div>
-          </div>
-
-          <!-- Skill Category 4 -->
-          <div class="skill-category glass-card">
-            <div class="category-header">
-              <i class="fa-solid fa-toolbox text-yellow"></i>
-              <h3>Tools, Data &amp; DevOps</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">Streamlit</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Scikit-Learn</span>
-              <span class="tag">Pandas / NumPy</span>
-              <span class="tag">XGBoost</span>
-              <span class="tag">spaCy</span>
-              <span class="tag">VS Code</span>
-              <span class="tag">Cursor</span>
-              <span class="tag">Jupyter Notebooks</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">What I've Built</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <div class="section-line"></div>
-          <p class="section-desc">Projects include RAG applications, agentic workflows, and full-stack solutions.</p>
-        </div>
-
-        <!-- Filter Controls -->
         <div class="project-filters" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="agentic">Agentic &amp; GenAI</button>
-          <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Backend</button>
-          <button class="filter-btn" data-filter="fintech">Fintech &amp; Tools</button>
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All Projects</button>
+          <button class="filter-button" type="button" data-filter="genai" aria-pressed="false">Generative AI</button>
+          <button class="filter-button" type="button" data-filter="agentic" aria-pressed="false">Agentic AI</button>
+          <button class="filter-button" type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+          <button class="filter-button" type="button" data-filter="backend" aria-pressed="false">Backend &amp; Full Stack</button>
         </div>
 
-        <div class="projects-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" aria-describedby="project-carousel-help">
-          <p class="sr-only" id="project-carousel-help">Project cards rotate continuously. Hover over the carousel or move keyboard focus into it to pause. Drag to rotate, use the previous and next buttons to browse projects, or open a card for its details.</p>
-          <div class="projects-grid">
-
-          <!-- Project 1: PayPilot-AI (Flagship) -->
-          <div class="project-card glass-card" data-category="agentic fullstack" data-project-slug="paypilot-ai" data-project-title="PayPilot-AI" role="group" tabindex="0" aria-label="PayPilot-AI. Press Enter to open details.">
-            <h3 class="project-title">PayPilot-AI</h3>
-            <p class="project-summary">Agentic commerce platform with human-approved payments.</p>
-          </div>
-
-          <!-- Project 2: Document RAG Chatbot (Live Demo) -->
-          <div class="project-card glass-card" data-category="agentic" data-project-slug="document-rag-chatbot" data-project-title="Document RAG Chatbot" role="group" tabindex="0" aria-label="Document RAG Chatbot. Press Enter to open details.">
-            <h3 class="project-title">Document RAG Chatbot</h3>
-            <p class="project-summary">Ask questions about your PDF and text documents.</p>
-          </div>
-
-          <!-- Project 3: Hybrid LLM Hallucination Detection & Mitigation -->
-          <div class="project-card glass-card" data-category="agentic" data-project-slug="hybrid-llm-hallucination-detection-mitigation" data-project-title="LLM Hallucination Detection" role="group" tabindex="0" aria-label="LLM Hallucination Detection. Press Enter to open details.">
-            <h3 class="project-title">LLM Hallucination Detection</h3>
-            <p class="project-summary">Detects and corrects factual errors in LLM answers.</p>
-          </div>
-
-          <!-- Project 4: AI Resume Analyzer -->
-          <div class="project-card glass-card" data-category="agentic" data-project-slug="ai-resume-analyzer" data-project-title="AI Resume Analyzer" role="group" tabindex="0" aria-label="AI Resume Analyzer. Press Enter to open details.">
-            <h3 class="project-title">AI Resume Analyzer</h3>
-            <p class="project-summary">ATS-style resume scoring with LangChain and Gemini.</p>
-          </div>
-
-          <!-- Project 5: Meeting Minutes Generator (Live Demo) -->
-          <div class="project-card glass-card" data-category="agentic fullstack" data-project-slug="meeting-minutes-generator" data-project-title="Meeting Minutes Generator" role="group" tabindex="0" aria-label="Meeting Minutes Generator. Press Enter to open details.">
-            <h3 class="project-title">Meeting Minutes Generator</h3>
-            <p class="project-summary">Turns meeting audio into summaries and action items.</p>
-          </div>
-
-          <!-- Project 6: Binance Trading Bot -->
-          <div class="project-card glass-card" data-category="fintech" data-project-slug="binance-trading-bot" data-project-title="Binance Trading Bot" role="group" tabindex="0" aria-label="Binance Trading Bot. Press Enter to open details.">
-            <h3 class="project-title">Binance Trading Bot</h3>
-            <p class="project-summary">Scans markets and flags buy and sell signals.</p>
-          </div>
-
-          </div>
-          <div class="project-carousel-controls">
-            <button type="button" class="project-carousel-control" id="projectCarouselPrevious" aria-label="Previous project">
-              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <span class="project-carousel-status" id="projectCarouselStatus" aria-hidden="true"></span>
-            <button type="button" class="project-carousel-control" id="projectCarouselNext" aria-label="Next project">
-              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Education Timeline -->
-    <section id="experience" class="section bg-card-dark">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">Career Journey</span>
-          <h2 class="section-title">Experience &amp; Education</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="timeline-container">
-
-          <!-- VRITTIFY AI Internship -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">Jul 2026 – Oct 2026</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Internship</div>
-              <h3>AI/ML Intern</h3>
-              <div class="company-name">VRITTIFY AI</div>
-              <ul class="timeline-bullets">
-                <li>Contributed to product development, research, and operations support.</li>
-                <li>Worked collaboratively and completed assigned responsibilities with professionalism and dedication.</li>
-              </ul>
-              <a href="EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan font-bold">View experience letter</a>
+        <div class="project-grid">
+          <article class="project-card featured" data-category="genai agentic" data-project-slug="hybrid-llm-hallucination-detection-mitigation">
+            <div class="project-visual architecture-preview" aria-label="Hallucination detection pipeline architecture">
+              <div class="arch-row"><span>User question</span><i></i><span>LLM response</span><i></i><span>Atomic claims</span></div>
+              <div class="arch-branches"><div><b>A</b><span>Self-consistency</span></div><div><b>B</b><span>Evidence retrieval</span><small>NLI verification</small></div></div>
+              <div class="arch-result">Hybrid risk score → Evidence-based mitigation</div>
             </div>
-          </div>
-
-          <!-- Experience Item -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">May 2025 – Jun 2025</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Internship</div>
-              <h3>Machine Learning Intern</h3>
-              <div class="company-name">Unified Mentor (Remote, India)</div>
-              <ul class="timeline-bullets">
-                <li>Built end-to-end regression pipelines in Python and Scikit-Learn for House Price Prediction and Mobile Phone Price Estimation.</li>
-                <li>Performed exploratory data analysis (EDA): missing-value handling, correlation heatmaps, feature engineering and data scaling.</li>
-              </ul>
+            <div class="project-content">
+              <div class="project-status"><span>Implemented</span><span>AI verification</span></div>
+              <h3>Hybrid LLM Hallucination Detection &amp; Mitigation</h3>
+              <p>A claim-level verification pipeline combining self-consistency, external evidence retrieval and natural language inference.</p>
+              <ul class="tech-list"><li>Python</li><li>FastAPI</li><li>DeBERTa-v3</li><li>XGBoost</li><li>React</li></ul>
+              <div class="project-links"><a href="/hybrid-llm-hallucination-detection-mitigation">View case study</a></div>
             </div>
-          </div>
+          </article>
 
-          <!-- Industrial Training -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2023</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Industrial Training</div>
-              <h3>Industrial Engineering Trainee</h3>
-              <div class="company-name">Tata Advanced Systems Limited, Hyderabad</div>
-              <p class="timeline-desc">
-                Conducted precision tool engineering and structural quality compliance for aerospace and industrial components under the CITD program.
-              </p>
+          <article class="project-card" data-category="agentic backend" data-project-slug="paypilot-ai">
+            <div class="project-visual visual-paypilot"><span>PAYPILOT / AI</span><div><b>18-step</b><small>agentic commerce pipeline</small></div></div>
+            <div class="project-content">
+              <div class="project-status"><span>Implemented</span><span>Agentic AI</span></div>
+              <h3>PayPilot-AI</h3>
+              <p>Agentic commerce with deterministic policy checks and human-approved payments.</p>
+              <ul class="tech-list"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Razorpay</li></ul>
+              <div class="project-links"><a href="/paypilot-ai">View case study</a><a href="https://github.com/prashanthpolisetty/PayPilot-AI" target="_blank" rel="noopener noreferrer">GitHub</a></div>
             </div>
-          </div>
+          </article>
 
-          <!-- B.Tech Education -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2024 – 2027</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Degree</div>
-              <h3>B.Tech in Computer Science Engineering (AI &amp; ML)</h3>
-              <div class="company-name">Neil Gogte Institute of Technology (NGIT), Hyderabad</div>
-              <div class="academic-score">CGPA: 8.31 / 10.0</div>
-              <p class="timeline-desc">
-                Coursework: Deep Learning, Artificial Intelligence, NLP, Database Management, Data Structures &amp; Algorithms.
-              </p>
+          <article class="project-card" data-category="genai" data-project-slug="document-rag-chatbot">
+            <div class="project-visual visual-rag"><span>DOCUMENTS</span><i>→</i><span>VECTOR INDEX</span><i>→</i><span>ANSWER</span></div>
+            <div class="project-content">
+              <div class="project-status"><span>Live demo</span><span>RAG</span></div>
+              <h3>Document RAG Chatbot</h3>
+              <p>Source-grounded question answering across PDF, DOCX and text documents.</p>
+              <ul class="tech-list"><li>LangChain</li><li>ChromaDB</li><li>Gemini</li><li>Streamlit</li></ul>
+              <div class="project-links"><a href="/document-rag-chatbot">View case study</a><a href="https://ragbotq.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo</a></div>
             </div>
-          </div>
+          </article>
 
-          <!-- Diploma Education -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2020 – 2024</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Diploma</div>
-              <h3>Diploma in Tool &amp; Die Making</h3>
-              <div class="company-name">Central Institute of Tool Design (CITD), Hyderabad</div>
-              <div class="academic-score">Score: 74.15%</div>
-              <p class="timeline-desc">
-                Rigorous 4-year engineering foundation in precision mechanics, tooling design, and industrial manufacturing principles.
-              </p>
+          <article class="project-card" data-category="genai" data-project-slug="ai-resume-analyzer">
+            <div class="project-visual visual-resume"><div><span>Resume</span><b>ATS report</b></div><div class="resume-bars"><i></i><i></i><i></i></div></div>
+            <div class="project-content">
+              <div class="project-status"><span>Implemented</span><span>NLP</span></div>
+              <h3>AI Resume Analyzer</h3>
+              <p>Structured resume evaluation with job-match insights and improvement feedback.</p>
+              <ul class="tech-list"><li>Python</li><li>LangChain</li><li>Gemini</li><li>Pydantic</li></ul>
+              <div class="project-links"><a href="/ai-resume-analyzer">View case study</a><a href="https://github.com/prashanthpolisetty/AI-Resume-Analyzer" target="_blank" rel="noopener noreferrer">GitHub</a></div>
             </div>
-          </div>
+          </article>
 
-          <!-- High School -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">Completed 2020</div>
-            <div class="timeline-content glass-card">
-              <div class="timeline-badge">Secondary Education</div>
-              <h3>Secondary School (10th Grade)</h3>
-              <div class="company-name">Navodaya High School, Gadwal</div>
-              <div class="academic-score">CGPA: 9.8 / 10.0</div>
+          <article class="project-card" data-category="genai backend" data-project-slug="meeting-minutes-generator">
+            <div class="project-visual visual-meeting"><div class="meeting-list"><span></span><span></span><span></span></div><div class="meeting-summary"><b>Meeting summary</b><i></i><i></i><i></i></div></div>
+            <div class="project-content">
+              <div class="project-status"><span>Live demo</span><span>AI assistant</span></div>
+              <h3>Meeting Minutes Generator</h3>
+              <p>Transforms meeting audio into summaries, decisions and action items.</p>
+              <ul class="tech-list"><li>FastAPI</li><li>React</li><li>Whisper</li><li>MongoDB</li></ul>
+              <div class="project-links"><a href="/meeting-minutes-generator">View case study</a><a href="https://meeting-minutes-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo</a></div>
             </div>
-          </div>
+          </article>
 
-        </div>
-
-        <!-- Certifications Highlight -->
-        <div class="certifications-box glass-card mt-12">
-          <h3 class="cert-title"><i class="fa-solid fa-certificate text-yellow"></i> Certifications &amp; Training</h3>
-          <div class="cert-grid">
-            <div class="cert-item">
-              <span class="cert-badge">Simulation</span>
-              <h4>Job Simulation (Forage x Tata, Jun 2026)</h4>
-              <p>Completed a virtual job simulation on enterprise data workflows with Python and GenAI.</p>
-              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7502746562004180993/" target="_blank" rel="noopener noreferrer" class="text-cyan font-bold">View certificate</a>
+          <article class="project-card" data-category="backend ml" data-project-slug="binance-trading-bot">
+            <div class="project-visual visual-terminal"><span>$</span> python trading_bot.py --side buy --type market</div>
+            <div class="project-content">
+              <div class="project-status"><span>Testnet tool</span><span>Backend</span></div>
+              <h3>Binance Futures Testnet Trading Bot</h3>
+              <p>A validated command-line tool for submitting market and limit orders to the Futures USDT-M Testnet.</p>
+              <ul class="tech-list"><li>Python</li><li>Binance API</li><li>CLI</li></ul>
+              <div class="project-links"><a href="/binance-trading-bot">View case study</a><a href="https://github.com/prashanthpolisetty/binance-trading-bot" target="_blank" rel="noopener noreferrer">GitHub</a></div>
             </div>
-            <div class="cert-item">
-              <span class="cert-badge">Online course (2024)</span>
-              <h4>Mobile App Development (Kotlin)</h4>
-              <p>Completed an online course on Android app development with Kotlin.</p>
-            </div>
-            <div class="cert-item">
-              <span class="cert-badge">Document</span>
-              <h4>AI/ML Internship Experience Letter</h4>
-              <p>Internship document; see the Experience section for internship details.</p>
-              <a href="EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan font-bold">View experience letter</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Interactive Terminal Emulator Section -->
-    <section id="terminal" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">Live Interactive CLI</span>
-          <h2 class="section-title">Developer Terminal</h2>
-          <div class="section-line"></div>
-          <p class="section-desc">Type commands to inspect skills, run diagnostic lookups, and explore projects from this interactive terminal shell.</p>
-        </div>
-
-        <div class="terminal-window glass-card">
-          <!-- Terminal Header -->
-          <div class="terminal-bar">
-            <div class="terminal-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <div class="terminal-title">prashanth@portfolio:~ (bash)</div>
-            <div class="terminal-actions">
-              <button id="clearTerminalBtn" class="terminal-btn-icon" title="Clear Console" aria-label="Clear terminal">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Terminal Output Area -->
-          <div class="terminal-body" id="terminalOutput" aria-live="polite">
-            <div class="terminal-line text-muted">Prashanth Developer Shell v1.0.4 - Type <span class="text-cyan font-bold">help</span> to view available commands.</div>
-            <div class="terminal-line text-muted">Available shortcuts: <span class="cmd-pill">skills</span> <span class="cmd-pill">projects</span> <span class="cmd-pill">paypilot</span> <span class="cmd-pill">hallucination</span> <span class="cmd-pill">experience</span> <span class="cmd-pill">contact</span></div>
-            <br>
-          </div>
-
-          <!-- Terminal Input Row -->
-          <div class="terminal-input-row">
-            <span class="prompt-symbol">visitor@prashanth:~$</span>
-            <input type="text" id="terminalInput" class="terminal-input" placeholder="type 'help' or any command..." autocomplete="off" spellcheck="false" aria-label="Terminal command input">
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section bg-card-dark">
+    <section class="section section-tinted" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-subtitle">Let's Connect</span>
-          <h2 class="section-title">Get In Touch</h2>
-          <div class="section-line"></div>
-          <p class="section-desc">Interested in discussing AI architectures, job opportunities, or engineering collaboration? Feel free to reach out directly!</p>
+        <div class="section-heading"><div><span class="eyebrow">Career</span><h2>Experience</h2></div></div>
+        <div class="timeline">
+          <article class="timeline-item"><time>Jul 2026 – Oct 2026</time><div><h3>AI/ML Intern</h3><p class="timeline-company">VRITTIFY AI · Hyderabad, India</p><ul><li>Contributed to product development, research and operations support.</li><li>Worked collaboratively and completed assigned responsibilities.</li></ul><a class="inline-link" href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View experience letter</a></div></article>
+          <article class="timeline-item"><time>May 2025 – Jun 2025</time><div><h3>Machine Learning Intern</h3><p class="timeline-company">Unified Mentor · Remote, India</p><ul><li>Built regression pipelines in Python and Scikit-Learn for house-price and mobile-phone-price prediction.</li><li>Performed EDA, missing-value handling, feature engineering and data scaling.</li></ul></div></article>
+          <article class="timeline-item"><time>2023</time><div><h3>Industrial Engineering Trainee</h3><p class="timeline-company">Tata Advanced Systems Limited · Hyderabad</p><p>Industrial training involving precision tooling and structural quality work under the CITD program.</p></div></article>
         </div>
+      </div>
+    </section>
 
-        <div class="contact-wrapper">
-          <!-- Contact Info Cards -->
-          <div class="contact-info">
-            <a href="mailto:polisheetyprashanth246@gmail.com" class="contact-card glass-card">
-              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div>
-                <span class="contact-label">Email</span>
-                <span class="contact-value">polisheetyprashanth246@gmail.com</span>
-              </div>
-            </a>
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-heading"><div><span class="eyebrow">About</span><h2>Engineering reliability<br>into AI systems.</h2></div></div>
+        <div class="about-copy">
+          <p>My engineering journey started with Tool and Die Making at the Central Institute of Tool Design, where I developed an interest in precision engineering and practical problem-solving.</p>
+          <p>I later transitioned into Computer Science and Artificial Intelligence, where I began building machine learning models, backend applications and AI-powered systems.</p>
+          <p>Today, I am particularly interested in making large language models more reliable, building retrieval-based applications and developing AI agents that can perform useful tasks.</p>
+        </div>
+      </div>
+    </section>
 
-            <a href="tel:+919121990362" class="contact-card glass-card">
-              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <span class="contact-label">Phone</span>
-                <span class="contact-value">+91-9121990362</span>
-              </div>
-            </a>
+    <section class="section section-tinted" id="skills">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Technical expertise</span><h2>Skills &amp; tools</h2></div></div>
+        <div class="skills-grid">
+          <article><span>01</span><h3>Generative AI &amp; LLMs</h3><p>LangChain · CrewAI · Gemini · Llama · RAG · Embeddings · Semantic Search · Prompt Engineering · NLI</p></article>
+          <article><span>02</span><h3>Machine Learning</h3><p>Scikit-Learn · XGBoost · Pandas · NumPy · Feature Engineering · Model Evaluation</p></article>
+          <article><span>03</span><h3>Backend Engineering</h3><p>Python · FastAPI · Flask · REST APIs · Pydantic · Asyncio</p></article>
+          <article><span>04</span><h3>Databases &amp; Vector Stores</h3><p>PostgreSQL · MySQL · SQLite · ChromaDB</p></article>
+          <article><span>05</span><h3>Programming &amp; CS</h3><p>Java · Python · JavaScript · SQL · Data Structures · Algorithms · Object-Oriented Programming</p></article>
+          <article><span>06</span><h3>Development Tools</h3><p>Git · GitHub · Docker · Streamlit · Vercel · Render</p></article>
+        </div>
+      </div>
+    </section>
 
-            <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
-              <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
-              <div>
-                <span class="contact-label">LinkedIn</span>
-                <span class="contact-value">polisetty-prashanth-5440b5298</span>
-              </div>
-            </a>
+    <section class="section" id="education">
+      <div class="container education-grid">
+        <div>
+          <div class="section-heading"><div><span class="eyebrow">Education</span><h2>Academic background</h2></div></div>
+          <div class="education-list">
+            <article><time>2024 – 2027</time><div><h3>B.Tech CSE (AI &amp; ML)</h3><p>Neil Gogte Institute of Technology</p><strong>CGPA 8.31 / 10</strong></div></article>
+            <article><time>2020 – 2024</time><div><h3>Diploma in Tool &amp; Die Making</h3><p>Central Institute of Tool Design</p><strong>74.15%</strong></div></article>
+            <article><time>2020</time><div><h3>Secondary Education</h3><p>Navodaya High School</p><strong>CGPA 9.8 / 10</strong></div></article>
+          </div>
+        </div>
+        <aside class="certifications">
+          <span class="eyebrow">Credentials</span>
+          <h2>Certifications</h2>
+          <article><span>Job simulation</span><h3>Forage × Tata</h3><p>Enterprise data workflows with Python and GenAI · Jun 2026</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7502746562004180993/" target="_blank" rel="noopener noreferrer">View credential</a></article>
+          <article><span>Online course · 2024</span><h3>Mobile App Development</h3><p>Android app development with Kotlin</p></article>
+          <article><span>Certificate</span><h3>Python</h3><p>Python certificate document</p><a href="/Python%20certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></article>
+          <article><span>Certificate</span><h3>Gen AI Powered Data Analysis</h3><p>Certificate document</p><a href="/Certificate%20of%20Gen%20AI%20powred%20Data%20Analysis%20(1).pdf" target="_blank" rel="noopener noreferrer">View certificate</a></article>
+          <article><span>Experience letter</span><h3>AI/ML Internship</h3><p>VRITTIFY AI · Jul–Oct 2026</p><a href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View document</a></article>
+        </aside>
+      </div>
+    </section>
 
-            <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
-              <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
-              <div>
-                <span class="contact-label">GitHub</span>
-                <span class="contact-value">github.com/prashanthpolisetty</span>
-              </div>
-            </a>
+    <section class="section activity-section" id="activity">
+      <div class="container activity-grid">
+        <article><div class="activity-head"><span>GitHub Repository</span><a href="https://github.com/prashanthpolisetty/portfolio" target="_blank" rel="noopener noreferrer">View repository ↗</a></div><a class="repository-name" href="https://github.com/prashanthpolisetty/portfolio" target="_blank" rel="noopener noreferrer">prashanthpolisetty / portfolio</a></article>
+        <article><div class="activity-head"><span>LeetCode</span><a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer">Visit profile ↗</a></div><div class="leetcode-placeholder"><strong>Competitive programming</strong><p>Data structures, algorithms and SQL practice.</p></div></article>
+      </div>
+    </section>
 
-            <div class="contact-card glass-card">
-              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div>
-                <span class="contact-label">Location</span>
-                <span class="contact-value">Hyderabad, Telangana, India</span>
-              </div>
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Let's work together.</h2>
+            <p>I'm currently exploring internship and early-career opportunities in AI engineering, Generative AI and software development.</p>
+            <div class="contact-details">
+              <a href="mailto:polisheetyprashanth246@gmail.com"><span>Email</span>polisheetyprashanth246@gmail.com</a>
+              <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Polisetty Prashanth</a>
+              <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer"><span>GitHub</span>prashanthpolisetty</a>
+              <p><span>Location</span>Hyderabad, Telangana, India</p>
             </div>
           </div>
-
-          <!-- Message Form (see CONTACT_ENDPOINT in app.js) -->
-          <div class="contact-form-container glass-card">
-            <h3>Send a Message</h3>
-            <form id="contactForm" class="contact-form">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" required placeholder="Jane Doe" class="form-control" autocomplete="name">
-              </div>
-              <div class="form-group">
-                <label for="email">Your Email</label>
-                <input type="email" id="email" required placeholder="jane@example.com" class="form-control" autocomplete="email">
-              </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" required placeholder="AI Engineering Opportunity" class="form-control">
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" rows="4" required placeholder="Hi Prashanth, I came across your PayPilot-AI and RAG projects..." class="form-control"></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary w-full" id="submitBtn">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span>Send Message</span>
-              </button>
-              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-            </form>
-          </div>
+          <form class="contact-form" id="contactForm">
+            <label>Name<input type="text" id="name" name="name" autocomplete="name" required></label>
+            <label>Email<input type="email" id="email" name="email" autocomplete="email" required></label>
+            <label>Subject<input type="text" id="subject" name="subject" required></label>
+            <label>Message<textarea id="message" name="message" rows="5" required></textarea></label>
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+            <button class="button button-primary" id="submitBtn" type="submit">Send message</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-left">
-        <span class="code-bracket">&lt;</span>
-        <strong>Polisetty Prashanth</strong>
-        <span class="code-bracket">/&gt;</span>
-        <span class="footer-copy">© 2026. Built with precision &amp; high performance.</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="mailto:polisheetyprashanth246@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-        <a href="/#hero" class="scroll-top-btn" title="Back to top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
-      </div>
-    </div>
+  <footer>
+    <div class="container footer-inner"><span>© 2026 Polisetty Prashanth</span><div><a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/#hero">Back to top ↑</a></div></div>
   </footer>
 
-  <!-- Floating Portfolio Assistant Widget -->
-  <div class="ai-widget-container" id="aiWidget">
-    <button class="ai-widget-trigger" id="aiTrigger" aria-label="Open portfolio assistant" aria-controls="aiDrawer" aria-expanded="false">
-      <div class="ai-pulse"></div>
-      <i class="fa-solid fa-robot"></i>
-      <span class="ai-widget-badge">Ask AI</span>
-    </button>
-
-    <div class="ai-widget-drawer glass-card" id="aiDrawer" role="dialog" aria-label="Portfolio assistant" aria-modal="false" aria-hidden="true" inert>
-      <div class="ai-drawer-header">
-        <div class="ai-agent-meta">
-          <div class="ai-avatar"><i class="fa-solid fa-sparkles"></i></div>
-          <div>
-            <h4>Prashanth's Assistant</h4>
-            <span class="agent-status">Predefined portfolio assistant</span>
-          </div>
-        </div>
-        <button class="ai-close-btn" id="aiClose" aria-label="Close assistant">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="ai-chat-messages" id="aiMessages" aria-live="polite">
-        <div class="chat-bubble ai-bubble">
-          👋 Hello! I'm Prashanth's portfolio assistant. I can answer predefined questions about his projects, technical skills, experience, education, background, and contact details.
-        </div>
-      </div>
-
-      <!-- Quick Prompt Pills -->
-      <div class="ai-quick-prompts">
-        <button class="quick-pill" data-q="What is PayPilot-AI?">⚡ PayPilot-AI details</button>
-        <button class="quick-pill" data-q="Tell me about the hallucination detection project">🛡️ Hallucination detection project</button>
-        <button class="quick-pill" data-q="What are his GenAI skills?">🤖 GenAI &amp; RAG Skills</button>
-        <button class="quick-pill" data-q="Is there a live demo?">🌐 Live demo link</button>
-        <button class="quick-pill" data-q="How do I contact him?">📬 Contact details</button>
-      </div>
-
-      <form id="aiChatForm" class="ai-input-form">
-        <input type="text" id="aiChatInput" placeholder="Ask about Prashanth..." autocomplete="off" aria-label="Ask a question" maxlength="1200">
-        <button type="submit" aria-label="Send query"><i class="fa-solid fa-paper-plane"></i></button>
-      </form>
+  <button class="assistant-trigger" id="aiTrigger" type="button" aria-label="Open Ask Prashanth AI" aria-controls="aiDrawer" aria-expanded="false">Ask Prashanth AI</button>
+  <aside class="assistant-drawer" id="aiDrawer" role="dialog" aria-label="Ask Prashanth AI" aria-hidden="true" inert>
+    <header><div><span>Ask Prashanth AI</span><small>Verified portfolio information</small></div><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
+    <div class="assistant-messages" id="aiMessages" aria-live="polite"><div class="chat-message assistant">Ask me about projects, experience, skills or availability.</div></div>
+    <div class="quick-prompts">
+      <button type="button" data-q="What AI projects has Prashanth built?">Projects</button>
+      <button type="button" data-q="Explain his hallucination detection project.">Hallucination project</button>
+      <button type="button" data-q="What is his internship experience?">Experience</button>
+      <button type="button" data-q="How can I contact him?">Contact</button>
     </div>
-  </div>
+    <form id="aiChatForm"><input id="aiChatInput" type="text" placeholder="Ask a question…" aria-label="Ask a question" maxlength="600"><button type="submit" aria-label="Send">→</button></form>
+  </aside>
+
+  <button class="terminal-trigger" id="terminalTrigger" type="button" aria-label="Open developer terminal" title="Open terminal (Ctrl+K)">›_</button>
+  <dialog class="terminal-dialog" id="terminalDialog">
+    <div class="terminal-window">
+      <header><div><i></i><i></i><i></i></div><span>prashanth@portfolio:~</span><button id="terminalClose" type="button" aria-label="Close terminal">×</button></header>
+      <div class="terminal-body" id="terminalOutput" aria-live="polite"><div>Prashanth Developer Shell · type <b>help</b> to begin</div></div>
+      <div class="terminal-input-row"><span>$</span><input id="terminalInput" type="text" aria-label="Terminal command" autocomplete="off" spellcheck="false"></div>
+    </div>
+  </dialog>
 
   <script src="/project-details.js"></script>
   <script src="/app.js"></script>
-  <script src="/motion.js"></script><!-- must come AFTER app.js -->
 </body>
 </html>
