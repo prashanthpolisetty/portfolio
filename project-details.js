@@ -67,8 +67,8 @@
       slug: 'hybrid-llm-hallucination-detection-mitigation',
       title: 'Hybrid LLM Hallucination Detection & Mitigation',
       category: 'Trustworthy AI',
-      summary: 'An end-to-end system that detects, explains and mitigates factual hallucinations in LLM answers using dual-signal verification. It combines self-consistency across stochastic generations with authoritative web retrieval and DeBERTa-v3 natural language inference.',
-      repoUrl: '',
+      summary: 'A model can be consistent and still be wrong. I built a pipeline that checks each claim against web evidence, flags unsupported statements and asks the model to revise them.',
+      repoUrl: 'https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection',
       liveUrl: '',
       technologies: ['Python', 'FastAPI', 'React 18', 'Vite', 'spaCy', 'DeBERTa-v3 NLI', 'XGBoost', 'Sentence Transformers', 'Gemini API', 'SQLite'],
       sections: [
@@ -90,28 +90,19 @@
     },
     {
       slug: 'ai-resume-analyzer',
-      title: 'AI Resume Screener & Analyzer',
-      category: 'Generative AI & NLP',
-      summary: 'A backend-focused resume analysis project that extracts resume content and evaluates it against a job description, returning ATS-style scores and improvement feedback.',
+      title: 'Resumate · AI Resume Analyzer',
+      category: 'Full-stack application',
+      summary: 'Upload a résumé to check its structure or compare it with a specific role. The report shows which terms matched and where evidence is missing.',
       repoUrl: 'https://github.com/prashanthpolisetty/AI-Resume-Analyzer',
-      liveUrl: '',
-      technologies: ['Python', 'LangChain', 'Google Gemini API', 'Pydantic', 'PDF and DOCX parsing'],
+      liveUrl: 'https://resumate-prashanth.onrender.com/',
+      technologies: ['React', 'FastAPI', 'Python', 'Pydantic', 'PyMuPDF', 'python-docx'],
       sections: [
-        {
-          heading: 'Resume evaluation',
-          paragraphs: ['The repository documentation describes job-description matching, relevant-experience evaluation, skill-gap detection, grammar checks, keyword density, and tailored suggestions. It also describes a general resume health-check mode when no job description is supplied.']
-        },
-        {
-          heading: 'Structured reports',
-          paragraphs: ['The backend combines the analysis into a final ATS-style score and returns structured results, including category scores, grammar findings, skill gaps, and recommendations. The report can be saved for a resume.']
-        },
-        {
-          heading: 'Repository scope',
-          paragraphs: ['The README describes a React frontend as planned work; the linked repository currently presents the Python backend and its analysis features.']
-        }
+        {heading: 'Why show the extracted text?', paragraphs: ['A parser can miss content in a complex layout. The text preview helps users distinguish a missing skill from a parsing problem before editing a résumé.']},
+        {heading: 'A worked example', paragraphs: ['The sample résumé mentions Python, FastAPI and SQL. The job also asks for Docker and PostgreSQL. Three out of five terms match. With two measurable outcomes the sample earns 62/100. This is a revision guide, not a hiring prediction.']},
+        {heading: 'Design decisions', paragraphs: ['The React interface calls a FastAPI service. Rules calculate the score so identical inputs give repeatable results. The free demo processes files on the server without saving reports. Self-hosted users can opt into Gemini coaching and SQLite history.']}
       ],
-      workflow: ['Upload a PDF or DOCX resume', 'Extract resume text', 'Run the analysis chains for job match and resume quality', 'Combine category results into a structured report', 'Return improvement suggestions and optional saved outputs'],
-      images: []
+      workflow: ['Extract text from PDF, DOCX or TXT', 'Check the structure or compare against a job description', 'Show the matched terms, gaps and suggestions'],
+      images: [{src:'/assets/projects/resumate.png', alt:'Example report with two missing skills', caption:'Synthetic résumé scored against a five-skill job description.'}]
     },
     {
       slug: 'meeting-minutes-generator',
@@ -277,6 +268,18 @@
             ${renderLinks(project)}
           </header>
 
+          ${project.slug.startsWith('hybrid-') ? `
+          <section class="worked" id="example">
+            <span class="eyebrow">Illustrative example · no live inference</span>
+            <h2>How a claim gets corrected</h2>
+            <p>What is the capital of Australia?</p>
+            <details open><summary>1 · Inspect the original claim</summary><p>“Sydney is the capital of Australia.” The claim extractor isolates this statement for verification.</p></details>
+            <details><summary>2 · Compare the two signals</summary><p>Repeated answers might agree on Sydney. The <a href="https://www.nca.gov.au/" target="_blank" rel="noopener">National Capital Authority ↗</a> identifies Canberra as the national capital. The evidence contradicts the claim.</p></details>
+            <details><summary>3 · See the revised answer</summary><p>When the classifier flags a claim as high risk, the model receives the evidence and a request to revise the answer.</p><strong>Canberra is the capital of Australia.</strong></details>
+            <p>Claim-level F1 on HaluEval QA and TruthfulQA</p>
+            <div class="metric">Logistic regression <meter value="0.9206" max="1"></meter> 0.9206</div>
+            <div class="metric">Hybrid XGBoost <meter value="0.9697" max="1"></meter> 0.9697</div>
+          </section>` : ''}
           <div class="project-detail-layout">
             <div class="project-detail-content">
               ${project.sections.map(renderSection).join('')}

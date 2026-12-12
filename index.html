@@ -46,6 +46,7 @@
         <a href="/#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-actions">
+        <a class="nav-cv" href="/Prashanth_Polisetty_Resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
         <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
           <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
         </button>
@@ -57,13 +58,14 @@
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="availability"><span></span>Available for Internships &amp; Full-Time Opportunities</div>
+          <div class="availability"><span></span>Open to internships &amp; full-time roles</div>
           <h1>Hi, I'm Prashanth.</h1>
           <p class="hero-role">AI Engineer &amp; Python Developer</p>
-          <p class="hero-description">I build AI applications that retrieve information, verify LLM-generated answers and automate real-world workflows. My work focuses on Generative AI, retrieval-augmented generation and Python backend systems.</p>
+          <p class="hero-description">I build Python applications that check AI answers against evidence, search documents and turn meeting recordings into action items.</p>
           <p class="hero-meta">Final-year CSE (AI &amp; ML) student · Hyderabad, India</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">View My Work <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="/Prashanth_Polisetty_Resume.pdf" download>Download résumé ↓</a>
           </div>
           <div class="social-links" aria-label="Professional profiles">
             <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -74,7 +76,7 @@
         </div>
         <div class="hero-portrait">
           <div class="portrait-frame">
-            <img src="/assets/profile.jpg" alt="Portrait of Polisetty Prashanth" width="720" height="900" fetchpriority="high">
+            <img src="/assets/profile.jpg" alt="Portrait of Polisetty Prashanth" width="720" height="1600" fetchpriority="high">
           </div>
           <div class="portrait-caption"><span>Hyderabad, India</span><span>AI / ML · 2027</span></div>
         </div>
@@ -85,7 +87,7 @@
       <div class="container">
         <div class="section-heading">
           <div><span class="eyebrow">Selected work</span><h2>Featured Projects</h2></div>
-          <p>Production-minded AI systems with verified repositories and live demos where available.</p>
+          <p>Explore the decisions behind each project, follow a worked example or try a live demo.</p>
         </div>
         <div class="project-filters" role="group" aria-label="Filter projects">
           <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All Projects</button>
@@ -96,18 +98,19 @@
         </div>
 
         <div class="project-grid">
-          <article class="project-card featured" data-category="genai agentic" data-project-slug="hybrid-llm-hallucination-detection-mitigation">
+          <article class="project-card featured" data-category="genai ml" data-project-slug="hybrid-llm-hallucination-detection-mitigation">
             <div class="project-visual architecture-preview" aria-label="Hallucination detection pipeline architecture">
               <div class="arch-row"><span>User question</span><i></i><span>LLM response</span><i></i><span>Atomic claims</span></div>
-              <div class="arch-branches"><div><b>A</b><span>Self-consistency</span></div><div><b>B</b><span>Evidence retrieval</span><small>NLI verification</small></div></div>
+              <div class="arch-branches"><details><summary>Consistency<small>Compare answers</small></summary><p>Generate several responses and check whether they agree on each claim.</p></details>
+                <details><summary>Evidence<small>Check sources</small></summary><p>Rank relevant passages, then use DeBERTa to check whether they support or contradict the claim.</p></details></div>
               <div class="arch-result">Hybrid risk score → Evidence-based mitigation</div>
             </div>
             <div class="project-content">
               <div class="project-status"><span>Implemented</span><span>AI verification</span></div>
               <h3>Hybrid LLM Hallucination Detection &amp; Mitigation</h3>
-              <p>A claim-level verification pipeline combining self-consistency, external evidence retrieval and natural language inference.</p>
+              <p>An AI model can repeat the same mistake. I compare its answers with published evidence to flag individual claims and suggest corrections.</p>
               <ul class="tech-list"><li>Python</li><li>FastAPI</li><li>DeBERTa-v3</li><li>XGBoost</li><li>React</li></ul>
-              <div class="project-links"><a href="/hybrid-llm-hallucination-detection-mitigation">View case study</a></div>
+              <div class="project-links"><a href="/hybrid-llm-hallucination-detection-mitigation">View case study</a><a href="/hybrid-llm-hallucination-detection-mitigation#example">See example ↓</a><a href="https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection">GitHub ↗</a></div>
             </div>
           </article>
 
@@ -116,7 +119,7 @@
             <div class="project-content">
               <div class="project-status"><span>Implemented</span><span>Agentic AI</span></div>
               <h3>PayPilot-AI</h3>
-              <p>Agentic commerce with deterministic policy checks and human-approved payments.</p>
+              <p>A shopping agent builds the cart. The backend checks prices and spending limits, then waits for the buyer to approve the test payment.</p>
               <ul class="tech-list"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Razorpay</li></ul>
               <div class="project-links"><a href="/paypilot-ai">View case study</a><a href="https://github.com/prashanthpolisetty/PayPilot-AI" target="_blank" rel="noopener noreferrer">GitHub</a></div>
             </div>
@@ -133,19 +136,19 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="genai" data-project-slug="ai-resume-analyzer">
-            <div class="project-visual visual-resume"><div><span>Resume</span><b>ATS report</b></div><div class="resume-bars"><i></i><i></i><i></i></div></div>
+          <article class="project-card" data-category="genai backend" data-project-slug="ai-resume-analyzer">
+            <div class="project-visual app-shot"><img loading="lazy" src="/assets/projects/resumate.png" alt="Resumate example showing a 62 out of 100 score and two missing skills"></div>
             <div class="project-content">
-              <div class="project-status"><span>Implemented</span><span>NLP</span></div>
-              <h3>AI Resume Analyzer</h3>
-              <p>Structured resume evaluation with job-match insights and improvement feedback.</p>
-              <ul class="tech-list"><li>Python</li><li>LangChain</li><li>Gemini</li><li>Pydantic</li></ul>
-              <div class="project-links"><a href="/ai-resume-analyzer">View case study</a><a href="https://github.com/prashanthpolisetty/AI-Resume-Analyzer" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              <div class="project-status"><span>Live demo</span><span>Résumé analysis</span></div>
+              <h3>Resumate · AI Resume Analyzer</h3>
+              <p>Compare a résumé with a job description, inspect the extracted text and see which skills are missing from the document.</p>
+              <ul class="tech-list"><li>FastAPI</li><li>React</li><li>PyMuPDF</li><li>Pydantic</li></ul>
+              <div class="project-links"><a href="/ai-resume-analyzer">View case study</a><a href="https://resumate-prashanth.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/prashanthpolisetty/AI-Resume-Analyzer" target="_blank" rel="noopener noreferrer">GitHub</a></div>
             </div>
           </article>
 
           <article class="project-card" data-category="genai backend" data-project-slug="meeting-minutes-generator">
-            <div class="project-visual visual-meeting"><div class="meeting-list"><span></span><span></span><span></span></div><div class="meeting-summary"><b>Meeting summary</b><i></i><i></i><i></i></div></div>
+            <div class="project-visual app-shot"><img loading="lazy" src="/assets/projects/meeting-dashboard.png" alt="Meeting Minutes Generator dashboard"></div>
             <div class="project-content">
               <div class="project-status"><span>Live demo</span><span>AI assistant</span></div>
               <h3>Meeting Minutes Generator</h3>
@@ -155,7 +158,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="backend ml" data-project-slug="binance-trading-bot">
+          <article class="project-card" data-category="backend" data-project-slug="binance-trading-bot">
             <div class="project-visual visual-terminal"><span>$</span> python trading_bot.py --side buy --type market</div>
             <div class="project-content">
               <div class="project-status"><span>Testnet tool</span><span>Backend</span></div>
@@ -173,7 +176,7 @@
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow">Career</span><h2>Experience</h2></div></div>
         <div class="timeline">
-          <article class="timeline-item"><time>Jul 2026 – Oct 2026</time><div><h3>AI/ML Intern</h3><p class="timeline-company">VRITTIFY AI · Hyderabad, India</p><ul><li>Contributed to product development, research and operations support.</li><li>Worked collaboratively and completed assigned responsibilities.</li></ul><a class="inline-link" href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View experience letter</a></div></article>
+          <article class="timeline-item"><time>Jul 2026 – Oct 2026</time><div><h3>AI/ML Intern</h3><p class="timeline-company">VRITTIFY AI · Hyderabad, India</p><ul><li>Supported the AI team with product research, development and day-to-day operations.</li></ul><a class="inline-link" href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View experience letter</a></div></article>
           <article class="timeline-item"><time>May 2025 – Jun 2025</time><div><h3>Machine Learning Intern</h3><p class="timeline-company">Unified Mentor · Remote, India</p><ul><li>Built regression pipelines in Python and Scikit-Learn for house-price and mobile-phone-price prediction.</li><li>Performed EDA, missing-value handling, feature engineering and data scaling.</li></ul></div></article>
           <article class="timeline-item"><time>2023</time><div><h3>Industrial Engineering Trainee</h3><p class="timeline-company">Tata Advanced Systems Limited · Hyderabad</p><p>Industrial training involving precision tooling and structural quality work under the CITD program.</p></div></article>
         </div>
@@ -182,11 +185,10 @@
 
     <section class="section" id="about">
       <div class="container about-grid">
-        <div class="section-heading"><div><span class="eyebrow">About</span><h2>Engineering reliability<br>into AI systems.</h2></div></div>
+        <div class="section-heading"><div><span class="eyebrow">About</span><h2>How I approach<br>AI reliability</h2></div></div>
         <div class="about-copy">
-          <p>My engineering journey started with Tool and Die Making at the Central Institute of Tool Design, where I developed an interest in precision engineering and practical problem-solving.</p>
-          <p>I later transitioned into Computer Science and Artificial Intelligence, where I began building machine learning models, backend applications and AI-powered systems.</p>
-          <p>Today, I am particularly interested in making large language models more reliable, building retrieval-based applications and developing AI agents that can perform useful tasks.</p>
+          <p>I’m a final-year computer science student at NGIT in Hyderabad. My research began with a question about language models. If a model gives the same answer five times, how do we know it’s right?</p>
+          <p>In my final-year project, I use retrieved evidence to check individual claims. In PayPilot, I put the decision to approve a payment in the buyer’s hands. Both projects taught me where a model needs a second check.</p>
         </div>
       </div>
     </section>
@@ -218,10 +220,10 @@
         <aside class="certifications">
           <span class="eyebrow">Credentials</span>
           <h2>Certifications</h2>
-          <article><span>Job simulation</span><h3>Forage × Tata</h3><p>Enterprise data workflows with Python and GenAI · Jun 2026</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7502746562004180993/" target="_blank" rel="noopener noreferrer">View credential</a></article>
+          <article><span>Job simulation</span><h3>Forage × Tata</h3><p>Enterprise data workflows with Python and GenAI · Jun 2026</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7502746562004180993/" target="_blank" rel="noopener noreferrer">View completion post</a></article>
           <article><span>Online course · 2024</span><h3>Mobile App Development</h3><p>Android app development with Kotlin</p></article>
-          <article><span>Certificate</span><h3>Python</h3><p>Python certificate document</p><a href="/Python%20certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></article>
-          <article><span>Certificate</span><h3>Gen AI Powered Data Analysis</h3><p>Certificate document</p><a href="/Certificate%20of%20Gen%20AI%20powred%20Data%20Analysis%20(1).pdf" target="_blank" rel="noopener noreferrer">View certificate</a></article>
+          <article><span>Certificate</span><h3>Python</h3></article>
+          <article><span>Certificate</span><h3>Gen AI Powered Data Analysis</h3></article>
           <article><span>Experience letter</span><h3>AI/ML Internship</h3><p>VRITTIFY AI · Jul–Oct 2026</p><a href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View document</a></article>
         </aside>
       </div>
@@ -266,9 +268,10 @@
     <div class="container footer-inner"><span>© 2026 Polisetty Prashanth</span><div><a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/#hero">Back to top ↑</a></div></div>
   </footer>
 
+  <div class="portfolio-tools">
   <button class="assistant-trigger" id="aiTrigger" type="button" aria-label="Open Ask Prashanth AI" aria-controls="aiDrawer" aria-expanded="false">Ask Prashanth AI</button>
   <aside class="assistant-drawer" id="aiDrawer" role="dialog" aria-label="Ask Prashanth AI" aria-hidden="true" inert>
-    <header><div><span>Ask Prashanth AI</span><small>Verified portfolio information</small></div><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
+    <header><div><span>Ask Prashanth AI</span><small>Quick answers from this portfolio</small></div><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
     <div class="assistant-messages" id="aiMessages" aria-live="polite"><div class="chat-message assistant">Ask me about projects, experience, skills or availability.</div></div>
     <div class="quick-prompts">
       <button type="button" data-q="What AI projects has Prashanth built?">Projects</button>
@@ -280,6 +283,7 @@
   </aside>
 
   <button class="terminal-trigger" id="terminalTrigger" type="button" aria-label="Open developer terminal" title="Open terminal (Ctrl+K)">›_</button>
+  </div>
   <dialog class="terminal-dialog" id="terminalDialog">
     <div class="terminal-window">
       <header><div><i></i><i></i><i></i></div><span>prashanth@portfolio:~</span><button id="terminalClose" type="button" aria-label="Close terminal">×</button></header>

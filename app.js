@@ -3,16 +3,19 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    if (pathSlug && typeof window.renderProjectDetail === 'function') {
+    if (pathSlug && pathSlug !== 'index.html' && window.renderProjectDetail) {
       window.renderProjectDetail(pathSlug);
+      document.querySelector('link[rel="canonical"]').href = new URL(location.pathname, location.origin);
+      if (location.hash === '#example') document.getElementById('example')?.scrollIntoView();
     } else {
-      initNavigation();
-      initTheme();
       initProjectFilters();
-      initAssistant();
-      initTerminal();
       initContactForm();
+      initReveal();
     }
+    initNavigation();
+    initTheme();
+    initAssistant();
+    initTerminal();
   });
 
   function initNavigation() {
@@ -130,8 +133,10 @@
     const answer = (question) => {
       const q = question.toLowerCase();
       if (/hallucin|self-consisten|nli|mitigat/.test(q)) return 'The Hybrid LLM Hallucination Detection and Mitigation project combines self-consistency across stochastic generations, external evidence retrieval, DeBERTa-v3 NLI verification and an XGBoost claim-risk score. It also re-prompts the LLM with verified evidence for high-risk claims. Verified evaluation results are documented in its <a href="/hybrid-llm-hallucination-detection-mitigation">case study</a>.';
+      if (/resumate|resume analy/.test(q)) return 'Compare your résumé to a job description in the <a href="https://resumate-prashanth.onrender.com/">Resumate demo</a>. It uses rule-based scoring and does not save reports.';
+      if (/resume|résumé|\bcv\b/.test(q)) return '<a href="/Prashanth_Polisetty_Resume.pdf" download>Download résumé</a>';
       if (/project|built|work|portfolio/.test(q)) return 'His main projects are the Hybrid LLM Hallucination Detection and Mitigation system, PayPilot-AI, Document RAG Chatbot, AI Resume Analyzer, Meeting Minutes Generator and a Binance Futures Testnet Trading Bot. Open the <a href="/#projects">projects section</a> for links.';
-      if (/experience|intern|tata|mentor|vritt/.test(q)) return 'Prashanth is an AI/ML Intern at VRITTIFY AI (Jul–Oct 2026), previously a Machine Learning Intern at Unified Mentor (May–Jun 2025), and completed industrial engineering training at Tata Advanced Systems Limited in 2023.';
+      if (/experience|intern|tata|mentor|vritt/.test(q)) return 'Prashanth was an AI/ML Intern at VRITTIFY AI (Jul–Oct 2026), previously a Machine Learning Intern at Unified Mentor (May–Jun 2025), and completed industrial engineering training at Tata Advanced Systems Limited in 2023.';
       if (/skill|technology|tech stack|languages|python/.test(q)) return 'His primary areas are Generative AI and RAG, machine learning, Python backend engineering, databases and vector stores. Technologies include LangChain, Gemini, FastAPI, Python, Scikit-Learn, XGBoost, PostgreSQL, ChromaDB and Docker.';
       if (/available|internship|opportunit|role|contact|email/.test(q)) return 'He is available for internships and full-time opportunities in AI engineering, Generative AI and Python software development. Email <a href="mailto:polisheetyprashanth246@gmail.com">polisheetyprashanth246@gmail.com</a> or use the <a href="/#contact">contact form</a>.';
       return 'I can answer verified questions about Prashanth’s projects, technical skills, experience, education and contact details. Try one of the suggested questions.';
@@ -181,7 +186,8 @@
 
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
     const commands = {
-      help: 'help · about · skills · projects · experience · education · github · leetcode · contact · clear',
+      resume: '<a href="/Prashanth_Polisetty_Resume.pdf" download>Download résumé</a>',
+      help: 'help · resume · about · skills · projects · experience · education · github · leetcode · contact · clear',
       about: 'Polisetty Prashanth — AI Engineer and Python Developer, final-year CSE (AI & ML) student in Hyderabad.',
       skills: 'Generative AI/RAG, LangChain, Gemini, FastAPI, Python, Scikit-Learn, XGBoost, PostgreSQL, ChromaDB, Docker.',
       projects: '1. Hybrid LLM Hallucination Detection & Mitigation<br>2. PayPilot-AI<br>3. Document RAG Chatbot<br>4. AI Resume Analyzer<br>5. Meeting Minutes Generator<br>6. Binance Futures Testnet Trading Bot',

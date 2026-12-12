@@ -7,10 +7,10 @@ A static, responsive engineering portfolio built with HTML, CSS and vanilla Java
 From the repository root:
 
 ```powershell
-python -m http.server 4173
+python preview.py
 ```
 
-Open `http://localhost:4173`.
+Open `http://127.0.0.1:8080`.
 
 ## Deployment
 

@@ -216,3 +216,75 @@ footer { border-top: 1px solid var(--border); }.footer-inner { height: 80px; dis
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }*, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Portrait and project evidence */
+.portrait-frame img { object-position: center 40%; }
+.nav-cv { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.project-links, .hero-actions { flex-wrap: wrap; }
+.app-shot { display: grid; place-items: center; padding: 18px; }
+.app-shot img { width: 100%; height: auto; max-height: 310px; object-fit: contain; border-radius: 9px; }
+.worked { margin-top: 44px; padding: clamp(18px,4vw,40px); border: 1px solid var(--border); background: var(--card); border-radius: 18px; scroll-margin-top: 90px; }
+.worked h2 { margin: 10px 0; line-height: 1.2; }
+.worked p { color: var(--muted); margin: 14px 0; max-width: 70ch; }
+.worked details { border-top: 1px solid var(--border); padding: 14px 0; }
+.worked summary { cursor: pointer; font-weight: 600; }
+.worked a, .worked strong, .worked summary:hover { color: var(--accent); }
+.metric { display: grid; grid-template-columns: minmax(120px, 155px) 1fr auto; align-items: center; gap: 10px; font-size: 14px; }
+.metric meter { width: 100%; height: 20px; min-width: 0; }
+.metric meter::-webkit-meter-optimum-value { background: var(--accent); }
+.project-detail-header h1, .project-detail-layout, .project-content { overflow-wrap: anywhere; min-width: 0; }
+@media(max-width: 1250px) {
+  .portfolio-tools { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px; }
+  .assistant-trigger, .terminal-trigger { position: static; }
+  .assistant-drawer { bottom: 14px; max-height: calc(100dvh - 28px); }
+}
+@media(max-width: 960px) {
+  .nav-links { gap: 13px; }
+  .nav-actions { margin-left: 10px; }
+  .hero-grid { gap: 22px; }
+  .project-card.featured { grid-template-columns: minmax(0,1fr); }
+  .project-card.featured .project-visual { min-height: 290px; }
+}
+@media(max-width: 768px) {
+  .nav-links { gap: 0; }
+  .hero { padding-top: 96px; }
+  .hero h1 { font-size: clamp(38px, 12vw, 60px); }
+  .nav-cv { font-size: 12px; }
+  .project-filters { flex-wrap: wrap; overflow: visible; }
+  .filter-button { padding: 8px 11px; font-size: 12px; }
+  .arch-row span,.arch-result { font-size: 12px; padding: 8px 3px; }
+  .arch-branches { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .arch-branches div { padding: 10px 3px; overflow-wrap: anywhere; }
+  .arch-row { grid-template-columns: 1fr 8px 1fr 8px 1fr; }
+  .project-detail-header h1 { font-size: clamp(29px,8vw,46px); }
+  .project-detail-layout { grid-template-columns: minmax(0,1fr); }
+  .project-detail-actions { flex-wrap: wrap; }
+  .metric { font-size: 12px; grid-template-columns: 98px 1fr auto; }
+}
+@media(max-width: 375px) {
+  .nav-cv { font-size: 11px; }
+  .hero-actions { gap: 8px; }
+  .project-content { padding: 18px; }
+  .project-card.featured h3 { font-size: 24px; }
+}
+@media(prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"]:focus-within { opacity: 1; transform: none; }
+}
+@media (max-width: 768px) {
+  .hero-portrait { grid-row: 1; width: 126px; }
+  .portrait-caption { display: none; }
+  .portrait-frame { aspect-ratio: 1; }
+  .portrait-frame img { object-position: center 39%; }
+  .hero h1 { font-size: clamp(32px, 10vw, 54px); }
+  .availability { margin-bottom: 18px; font-size: 11px; }
+  .hero-role { font-size: clamp(17px, 5vw, 23px); margin-top: 12px; }
+  .hero-description, .hero-meta, .social-links, .hero-actions { margin-top: 16px; }
+  .hero-actions { flex-direction: row; }
+  .hero-actions .button { width: auto; padding: 0 11px; font-size: 13px; }
+  .social-links { gap: 16px; }
+}
+.arch-branches details { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 10px 6px; font-size: 13px; text-align: center; }
+.arch-branches summary { cursor: pointer; font-weight: 600; }
+.arch-branches summary::marker { color: var(--accent); }
+.arch-branches p { margin: 8px 0 0; color: var(--muted); }
+.arch-branches small { display: block; font-size: 11px; margin-top: 5px; }
