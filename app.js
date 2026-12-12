@@ -5,7 +5,7 @@
     const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
     if (pathSlug && pathSlug !== 'index.html' && window.renderProjectDetail) {
       window.renderProjectDetail(pathSlug);
-      document.querySelector('link[rel="canonical"]').href = new URL(location.pathname, location.origin);
+      document.querySelector('link[rel="canonical"]').href = new URL(location.pathname, document.querySelector('link[rel="canonical"]').href);
       if (location.hash === '#example') document.getElementById('example')?.scrollIntoView();
     } else {
       initProjectFilters();

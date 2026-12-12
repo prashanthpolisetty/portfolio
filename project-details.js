@@ -252,7 +252,7 @@
     if (descriptionMeta) descriptionMeta.content = description;
     if (openGraphTitle) openGraphTitle.content = project.title;
     if (openGraphDescription) openGraphDescription.content = description;
-    if (openGraphUrl) openGraphUrl.content = new URL(`/${project.slug}`, window.location.origin).href;
+    if (openGraphUrl) openGraphUrl.content = new URL(`/${project.slug}`, openGraphUrl.content).href;
     if (twitterTitle) twitterTitle.content = project.title;
     if (twitterDescription) twitterDescription.content = description;
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-cyan-rho-91.vercel.app/sitemap.xml
+Sitemap: https://prashanthpolisetty.vercel.app/sitemap.xml
