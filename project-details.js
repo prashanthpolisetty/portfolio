@@ -4,35 +4,62 @@
   const projects = [
     {
       slug: 'paypilot-ai',
-      title: 'PayPilot-AI: Agentic Commerce Platform',
+      title: 'PayPilot-AI · Agentic Commerce Platform',
       category: 'Agentic commerce',
-      summary: 'An AI-native merchant commerce platform that lets an AI buyer discover catalog products and build a cart while deterministic services retain control of prices, policy checks, approval, and payment execution.',
       repoUrl: 'https://github.com/prashanthpolisetty/PayPilot-AI',
       liveUrl: '',
       technologies: ['Python 3.11', 'FastAPI', 'React 18', 'Vite', 'PostgreSQL', 'SQLite', 'SQLAlchemy', 'Gemini', 'Groq', 'Razorpay', 'Docker'],
+      summary: "I built PayPilot for the Razorpay Buildathon to explore how much of checkout a shopper can delegate. The agent finds products and prepares a cart. The shopper decides whether to pay, and the backend checks exactly what they approved.",
+      example: [
+        "What if the cart changes after approval?",
+        "Approved cart",
+        "One keyboard for ₹2,500",
+        "The shopper reviews the items and total, then approves this version of the cart.",
+        "Changed cart",
+        "A ₹700 mouse is added",
+        "The total is now ₹3,200. The earlier approval belongs to a different cart version.",
+        "The shopper must review the updated cart before checkout can continue."
+      ],
       sections: [
         {
-          heading: 'Conversational discovery',
-          paragraphs: ['The buyer agent extracts a shopper’s intent and constraints, searches the merchant catalog with semantic retrieval, and can propose a relevant add-on. The README describes this as an 18-step agentic commerce pipeline.'],
-          items: ['Natural-language intent extraction', 'Catalog search with TF-IDF cosine similarity and SQL filtering', 'Contextual product recommendations and upsells']
+          "heading": "Turning a request into a cart",
+          "paragraphs": [
+            "A shopper might ask for a quiet keyboard for a shared office and mention a budget halfway through the conversation. That is easy for a person to follow, but a product search box usually expects a much narrower query. I wanted the agent to translate that request into something the store could actually fulfil.",
+            "The search service uses SQL filters for constraints such as price. It ranks the remaining descriptions using TF-IDF and cosine similarity. That gives me a simple ranking I can inspect when a result looks odd. It also means a good product can be missed if the catalogue uses different words from the shopper."
+          ]
         },
         {
-          heading: 'Deterministic transaction controls',
-          paragraphs: ['AI suggestions do not authorize money movement. Backend services calculate prices, check stock and policy limits, and require explicit approval for the current cart before creating a Razorpay test order.'],
-          items: ['Transaction and daily-spend limits', 'Quantity and inventory checks', 'Human approval bound to the current cart version']
+          "heading": "Where I draw the line on automation",
+          "paragraphs": [
+            "The agent can suggest an accessory, but a product suggestion is only the beginning of checkout. The Python service reads the cart and merchant settings, checks current prices and stock, and applies quantity and spending limits. It returns specific reasons for a blocked order so the interface can explain what needs to change."
+          ]
         },
         {
-          heading: 'Payment security and operations',
-          paragraphs: ['The backend verifies Razorpay payment signatures, handles webhooks idempotently, and records an audit trail. The repository also describes merchant policy controls and a telemetry dashboard.'],
-          items: ['Server-side HMAC-SHA256 signature verification', 'Idempotent webhook processing', 'React merchant and commerce interfaces']
+          "heading": "Why approval belongs to a cart version",
+          "paragraphs": [
+            "A yes in a chat can become ambiguous after an edit. I tied approval to the cart version so an earlier decision cannot silently carry over to a more expensive order. Even when the shopper approves, the backend still has to validate the purchase. A price change, for instance, calls for another review."
+          ]
+        },
+        {
+          "heading": "Following a test payment",
+          "paragraphs": [
+            "I use Razorpay in test mode. The backend verifies the payment signature and records incoming webhook events so it can recognise a repeated notification. That matters when a provider retries delivery after a slow response.",
+            "The most useful test is to change one condition at a time. A stock issue should be distinguishable from a spending limit, and a repeated notification should leave the order in the same state. Those checks tell me more about checkout reliability than a successful product recommendation alone."
+          ]
         }
       ],
-      workflow: ['Understand the buyer request', 'Retrieve and rank catalog products', 'Build a cart and apply backend policy checks', 'Request explicit human approval', 'Create and verify a Razorpay test payment'],
+      workflow: [
+        "Start with a budget and a use case, then inspect the ranked products.",
+        "Approve a test cart and change the quantity. Check whether the previous approval still applies.",
+        "Review the policy decision and payment event history for the final cart."
+      ],
+      sourceLabel: "Checkout policy",
+      sourceUrl: "https://github.com/prashanthpolisetty/PayPilot-AI/blob/main/backend/app/services/policy_engine.py",
       images: [
         {
           src: '/assets/projects/paypilot-hero.png',
           alt: 'Graphic from the PayPilot-AI frontend repository assets',
-          caption: 'Frontend graphic included in the PayPilot-AI repository.'
+          caption: 'PayPilot’s agent-assisted shopping concept.'
         }
       ]
     },
@@ -40,27 +67,66 @@
       slug: 'document-rag-chatbot',
       title: 'Document RAG Chatbot',
       category: 'Generative AI & RAG',
-      summary: 'A Streamlit document Q&A application that retrieves passages from uploaded files and uses the retrieved context to answer questions with source citations.',
       repoUrl: 'https://github.com/prashanthpolisetty/RAG-bot',
       liveUrl: 'https://ragbotq.streamlit.app/',
-      technologies: ['Python', 'Streamlit', 'LangChain', 'Sentence Transformers', 'all-MiniLM-L6-v2', 'ChromaDB', 'Gemini API', 'PyPDF2', 'python-docx'],
+      summary: "I built this chatbot for the moment when you find an answer in a long document and immediately wonder where it came from. You can ask a question in plain language, read the response and open the passages behind it.",
+      technologies: [
+        "Python",
+        "Streamlit",
+        "LangChain",
+        "MiniLM",
+        "ChromaDB",
+        "Gemini",
+        "PyMuPDF",
+        "python-docx"
+      ],
+      example: [
+        "Which deadline applies to the revised proposal?",
+        "Original brief",
+        "Submission closes on 12 May.",
+        "A search for “submission deadline” can retrieve this passage even though the schedule changed.",
+        "Revised brief",
+        "The deadline moves to 19 May.",
+        "Naming the revised file helps narrow the question. The quote lets the reader check which version supplied the date.",
+        "I would check the file name and the quoted sentence before putting 19 May on my calendar."
+      ],
       sections: [
         {
-          heading: 'Document ingestion and indexing',
-          paragraphs: ['The repository supports PDF, DOCX, and text inputs. Format-specific parsers extract the text, then LangChain splits it into overlapping chunks for indexing.'],
-          items: ['700-character chunks with 100-character overlap', 'Local all-MiniLM-L6-v2 embedding generation', 'Persistent ChromaDB vector storage']
+          "heading": "Why I wanted more than a summary",
+          "paragraphs": [
+            "When two files describe the same topic, a fluent answer can hide a small but important difference. I designed the interface around a question I would ask a person who had read both documents. Can you show me the sentence that led you to that conclusion?",
+            "The upload step shows which files were indexed and flags skipped pages. That gives the reader a chance to catch a missing page before treating a partial answer as a complete one."
+          ]
         },
         {
-          heading: 'Grounded question answering',
-          paragraphs: ['A question is embedded and matched against the stored chunks. The top five relevant passages are placed in the prompt sent to Gemini, which is instructed to answer from that context and cite its sources.'],
-          items: ['Similarity retrieval from the local vector store', 'Context-grounded Gemini answers', 'The README describes refusing questions that cannot be answered from the uploaded documents']
+          "heading": "Keeping a path back to the page",
+          "paragraphs": [
+            "I extract PDFs one page at a time with PyMuPDF and keep the filename and page number with the text. For Word documents, I read paragraphs and tables. Images and scanned pages can go through Gemini for optical character recognition.",
+            "LangChain splits text into chunks of up to 1,000 characters with 200 characters of overlap. That overlap gives a sentence near a boundary a better chance of staying with its context. MiniLM creates the embeddings locally, and ChromaDB holds the searchable collection for the session."
+          ]
         },
         {
-          heading: 'Local-first indexing',
-          paragraphs: ['Embedding generation runs locally on the CPU, keeping indexing independent of a cloud embedding API. The Gemini API is used for question answering.']
+          "heading": "What happens when you ask a question",
+          "paragraphs": [
+            "For a typed question, the retriever selects up to eight passages. Gemini gets the question and those excerpts. I check that a cited passage exists and that the quote appears in it before showing the reference.",
+            "A matching quote is useful, but a model can still misread it. I keep the excerpt available for inspection. If the app cannot establish supporting evidence, it can decline to answer."
+          ]
+        },
+        {
+          "heading": "The limits of a small retrieval window",
+          "paragraphs": [
+            "Searching a few passages keeps the request manageable, but a broad question can miss an entire file. For comparisons I recommend naming the documents and asking about one detail at a time. Successful repeated questions can reuse a cached response for the same session and index.",
+            "The collection is session-specific. Selected excerpts and filenames still go to the generation provider, and scans may go to the OCR provider. I use sample files for public demonstrations."
+          ]
         }
       ],
-      workflow: ['Upload a PDF, DOCX, or text file', 'Extract and split document text', 'Create local embeddings and persist them in ChromaDB', 'Retrieve the most relevant chunks for a question', 'Generate a context-grounded answer with citations'],
+      workflow: [
+        "Upload two short sample files with different dates and build the index.",
+        "Ask which date belongs to the revised file. Expand Supporting passages and compare the quote.",
+        "Ask for a detail neither file contains and see whether the app declines to answer."
+      ],
+      sourceLabel: "Streamlit application",
+      sourceUrl: "https://github.com/prashanthpolisetty/RAG-bot/blob/main/rag-bot/app.py",
       images: []
     },
     {
@@ -121,48 +187,131 @@
         "Compare the draft with the claim verdicts and expand a cited passage.",
         "Check how many separate domains supplied the evidence. If the verdict is unknown, look for missing or conflicting sources."
       ],
+      example: [
+        "“Sydney is in Australia and is its capital.”",
+        "Supported",
+        "Sydney is in Australia.",
+        "The location is correct. This part of the answer can stay.",
+        "Contradicted",
+        "Sydney is the capital.",
+        "Australia’s capital is Canberra. The second claim needs a correction.",
+        "Revised answer · Sydney is in Australia. Canberra is the national capital."
+      ],
+      sourceLabel: "Deployed code",
+      sourceUrl: "https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection/tree/e8f85bfed58c5df5cedd92bea04e09d61f571862",
       images: []
     },
     {
       slug: 'ai-resume-analyzer',
       title: 'Resumate · AI Resume Analyzer',
       category: 'Full-stack application',
-      summary: 'Upload a résumé to check its structure or compare it with a specific role. The report shows which terms matched and where evidence is missing.',
       repoUrl: 'https://github.com/prashanthpolisetty/AI-Resume-Analyzer',
       liveUrl: 'https://resumate-prashanth.onrender.com/',
       technologies: ['React', 'FastAPI', 'Python', 'Pydantic', 'PyMuPDF', 'python-docx'],
-      sections: [
-        {heading: 'Why show the extracted text?', paragraphs: ['A parser can miss content in a complex layout. The text preview helps users distinguish a missing skill from a parsing problem before editing a résumé.']},
-        {heading: 'A worked example', paragraphs: ['The sample résumé mentions Python, FastAPI and SQL. The job also asks for Docker and PostgreSQL. Three out of five terms match. With two measurable outcomes the sample earns 62/100. This is a revision guide, not a hiring prediction.']},
-        {heading: 'Design decisions', paragraphs: ['The React interface calls a FastAPI service. Rules calculate the score so identical inputs give repeatable results. The free demo processes files on the server without saving reports. Self-hosted users can opt into Gemini coaching and SQLite history.']}
+      summary: "When I tailor a résumé, a score alone gives me very little to work with. I built Resumate to show what the parser actually read, which requirements it found and how each part of the score changes when I edit a bullet.",
+      example: [
+        "Why does the sample résumé score 62 out of 100?",
+        "Coverage",
+        "3 of 5 skills match",
+        "Python, FastAPI and SQL appear in both files. Docker and PostgreSQL appear only in the job description. Keyword coverage and skill coverage each reach 60%.",
+        "Impact",
+        "2 measurable outcomes",
+        "The impact component starts at 45 and earns 12 points per recognised outcome. Two outcomes bring it to 69.",
+        "The weighted result is 0.45 × 60 + 0.35 × 60 + 0.20 × 69 = 61.8, rounded to 62."
       ],
-      workflow: ['Extract text from PDF, DOCX or TXT', 'Check the structure or compare against a job description', 'Show the matched terms, gaps and suggestions'],
+      sections: [
+        {
+          "heading": "Reading the résumé before judging it",
+          "paragraphs": [
+            "A résumé can look fine in a PDF viewer and still read badly when a program extracts the text. A two-column layout might put a project title next to the wrong description. If a tool only shows a low score, the applicant has no way to tell what went wrong.",
+            "I made the extracted text part of the report. The FastAPI backend reads PDFs with PyMuPDF and Word files with python-docx. The React interface lets the user check the result before deciding what to rewrite."
+          ]
+        },
+        {
+          "heading": "Two different reasons to review a résumé",
+          "paragraphs": [
+            "When I have a job description, I want to know how closely my experience lines up with that role. The targeted check gives 45% of the score to keyword coverage, 35% to recognised skills and 20% to measurable outcomes. If the job description contains no recognised skills, keywords take the full 80% allocated to coverage.",
+            "Without a target role, those weights would be misleading. The general review looks at structure, metrics, skills, action verbs and basic writing issues instead."
+          ]
+        },
+        {
+          "heading": "Keeping feedback separate from scoring",
+          "paragraphs": [
+            "I implemented the scoring rules in Python so the same inputs can be checked without a model key. Optional Gemini coaching can suggest ways to explain a project or prepare for an interview. Those suggestions have no influence on the calculated score."
+          ]
+        },
+        {
+          "heading": "What I would change after reading the sample",
+          "paragraphs": [
+            "If I had deployed a FastAPI service with Docker, I would explain where I used it and what problem it solved. If I had never used Docker, I would leave it off. A missing term can point to a genuine learning gap or simply to a project I explained poorly.",
+            "The vocabulary is finite, so the matcher can miss synonyms. I use the report as a checklist for revisions. It cannot predict how a particular employer will screen an application."
+          ]
+        }
+      ],
+      workflow: [
+        "Use the sample résumé and job description linked in the README.",
+        "Inspect the extracted text and reproduce the 62-point example.",
+        "Edit a single project bullet and compare the component scores."
+      ],
+      sourceLabel: "Scoring rules",
+      sourceUrl: "https://github.com/prashanthpolisetty/AI-Resume-Analyzer/blob/main/backend/analyzer.py",
       images: [{src:'/assets/projects/resumate.png', alt:'Example report with two missing skills', caption:'Synthetic résumé scored against a five-skill job description.'}]
     },
     {
       slug: 'meeting-minutes-generator',
       title: 'Meeting Minutes Generator',
       category: 'AI meeting assistant',
-      summary: 'An AI meeting assistant that transcribes audio locally, creates structured minutes with cloud LLMs, and emails the results to meeting participants.',
       repoUrl: 'https://github.com/prashanthpolisetty/Meeting-minutes-Generator',
       liveUrl: 'https://meeting-minutes-frontend.onrender.com/',
       technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'MongoDB', 'OpenAI Whisper', 'Groq', 'Google Gemini', 'SMTP'],
+      summary: "I built this tool for the part of a meeting that often gets lost in a transcript. It turns a recording into a record of what the team agreed on, who took responsibility and which questions still need an answer.",
+      example: [
+        "“Let’s ship on Monday. I’ll send the test report on Friday.”",
+        "Decision",
+        "Release on Monday",
+        "The release date belongs in the list of decisions. It describes what the team agreed to do.",
+        "Action item",
+        "Send the test report by Friday",
+        "Friday is the deadline for the report. The word “I” alone doesn’t tell a reader who owns the task.",
+        "I would check the speaker against the recording before assigning a name to that action."
+      ],
       sections: [
         {
-          heading: 'Audio-to-minutes pipeline',
-          paragraphs: ['Users upload meeting audio through the dashboard. The backend prepares the audio and runs OpenAI Whisper locally, then sends the transcript to cloud LLMs to produce structured meeting information.'],
-          items: ['Meeting summary and agenda', 'Key decisions', 'Action items with tasks, owners, and deadlines']
+          "heading": "What I wanted to keep from the conversation",
+          "paragraphs": [
+            "A summary that says “the team discussed the release” is technically correct and almost useless the next morning. I wanted a teammate who missed the call to find the decision, the next task and its deadline without listening to the entire recording.",
+            "I separated the overview, decisions and follow-up tasks in the report. That also makes it easier to spot missing details, such as a task with no clear owner."
+          ]
         },
         {
-          heading: 'Model comparison and delivery',
-          paragraphs: ['The repository describes generating candidate minutes with multiple LLMs and using a judge model to select a result. Completed minutes are stored with meeting metadata in MongoDB and can be sent to participants in a formatted email.']
+          "heading": "Letting the upload finish first",
+          "paragraphs": [
+            "A long recording takes time to process. The FastAPI upload route creates a meeting record in MongoDB, returns the meeting ID and starts a background task. The React dashboard can show that the meeting is pending or processing while the backend works.",
+            "The transcription service uses Whisper to convert speech to text. The minutes generator then works from the transcript. Keeping these steps separate helps me trace a wrong date back to the recording or to the way the model summarised it."
+          ]
         },
         {
-          heading: 'Dashboard and history',
-          paragraphs: ['The React dashboard supports audio uploads, processing status, meeting history, and views of generated summaries and decisions.']
+          "heading": "How the draft is chosen",
+          "paragraphs": [
+            "The pipeline supports a single candidate and a comparison path. With one candidate it can use that draft directly. When multiple candidates are configured, a judge model can select a result. That choice matters because every additional model adds time and another dependency.",
+            "Even a well-written draft can turn a suggestion into a decision. I would check names, numbers and commitments against the original recording before relying on the minutes."
+          ]
+        },
+        {
+          "heading": "Separating a saved report from a delivered email",
+          "paragraphs": [
+            "The backend saves the selected minutes before attempting email delivery. If sending fails, it records an email error separately. A completed report can still be useful to the team even when a participant has received nothing.",
+            "The application can send minutes automatically when recipients are supplied. For a demonstration I use a short fictional recording and leave the recipient list empty. The transcript may be processed by an external model provider."
+          ]
         }
       ],
-      workflow: ['Upload a meeting recording', 'Normalize and transcribe audio locally with Whisper', 'Generate structured minutes with cloud LLMs', 'Compare candidate outputs and select a result', 'Store meeting records and email the minutes'],
+      workflow: [
+        "Use a short synthetic recording with one decision and two different dates.",
+        "Follow the meeting status, then compare the summary and action items with the original words.",
+        "Check whether an uncertain owner or tentative deadline became a definite commitment."
+      ],
+      sourceLabel: "Processing pipeline",
+      sourceUrl: "https://github.com/prashanthpolisetty/Meeting-minutes-Generator/blob/main/backend/services/processing_pipeline.py",
       images: [
         {
           src: '/assets/projects/meeting-dashboard.png',
@@ -185,25 +334,56 @@
       slug: 'binance-trading-bot',
       title: 'Binance Futures Testnet Trading Bot',
       category: 'Trading tools',
-      summary: 'A Python command-line tool that submits market and limit orders to the Binance Futures USDT-M Testnet.',
       repoUrl: 'https://github.com/prashanthpolisetty/binance-trading-bot',
       liveUrl: '',
       technologies: ['Python', 'Binance Futures Testnet API'],
+      summary: "I built a Python command-line client to learn what happens between entering an order and receiving a response from an exchange. It uses Binance Futures Testnet so I can inspect validation, API requests and order status in a simulated environment.",
+      example: [
+        "What happens when a limit order has no price?",
+        "Local validation",
+        "The command stops early",
+        "The client recognises a limit order and reports the missing price before creating an API client.",
+        "Exchange response",
+        "A valid request can still be pending",
+        "With the required fields present, the testnet can return an order ID and an initial status. That status may still be NEW.",
+        "The order ID identifies the request. The status and executed quantity tell me what has actually happened."
+      ],
       sections: [
         {
-          heading: 'Command-line order entry',
-          paragraphs: ['The CLI accepts a trading symbol, side, order type, quantity, and—when placing a limit order—a price. The README documents examples for market and limit orders.']
+          "heading": "Why I chose a command line",
+          "paragraphs": [
+            "I wanted to see the exact inputs that produced each API response. A small command-line interface makes that easy. I can change one argument, repeat a test and compare the output without a dashboard hiding the request details.",
+            "The user supplies the symbol, side, order type and quantity. The program handles submission and reports the result. It has no strategy for choosing when to trade."
+          ]
         },
         {
-          heading: 'Validation and logging',
-          paragraphs: ['The repository describes input validation, error handling, and request/response logging. API credentials are configured for the Binance Futures Testnet through environment variables.']
+          "heading": "Catching input mistakes early",
+          "paragraphs": [
+            "I used Python’s argparse for the required fields and separate validators for side, order type and quantity. A quantity of zero fails locally. A limit order also needs a price, which the command checks before creating the client.",
+            "These checks cover common input mistakes. They do not implement every exchange rule. A request that passes locally can still be rejected for a symbol-specific precision or size requirement."
+          ]
         },
         {
-          heading: 'Testnet-only workflow',
-          paragraphs: ['The documented setup and examples target the Binance Futures Testnet. The README notes that credentials should be for the testnet environment.']
+          "heading": "Why I kept two request paths",
+          "paragraphs": [
+            "The market request sends the symbol, side, type and quantity. The limit request adds a price and a good-till-cancelled instruction. Keeping the two branches visible helps me compare the submitted fields with the API contract when I investigate an error."
+          ]
+        },
+        {
+          "heading": "Reading the response carefully",
+          "paragraphs": [
+            "The part I pay closest attention to is the status. An exchange can accept a limit order and leave it open. The client prints the order ID and status, along with the executed quantity and average price when available. It logs requests, responses and exceptions for later inspection.",
+            "The output is a snapshot taken at submission. A useful next improvement would be a separate status lookup by order ID, especially when a connection drops and the final outcome is uncertain."
+          ]
         }
       ],
-      workflow: ['Configure Futures Testnet API credentials', 'Provide symbol, side, type, and quantity to the CLI', 'Provide a price for limit orders', 'Validate inputs and submit the testnet order', 'Record request and response details in the application log'],
+      workflow: [
+        "Read the two testnet examples in the README and compare their required fields.",
+        "Trace a missing limit price from argument parsing to the local error.",
+        "Compare the response fields with the order request. Check which fields describe execution."
+      ],
+      sourceLabel: "Command-line client",
+      sourceUrl: "https://github.com/prashanthpolisetty/binance-trading-bot/blob/main/cli.py",
       images: []
     }
   ];
@@ -228,7 +408,7 @@
     <section class="project-gallery" aria-labelledby="project-gallery-title">
       <div class="detail-section-heading">
         <span class="section-subtitle">From the repository</span>
-        <h2 id="project-gallery-title">Project images</h2>
+        <h2 id="project-gallery-title">Inside the application</h2>
       </div>
       <div class="project-gallery-grid">
         ${images.map((image) => `
@@ -244,10 +424,10 @@
   const renderLinks = (project) => {
     const links = [];
     if (project.repoUrl) {
-      links.push(`<a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View source repository</a>`);
+      links.push(`<a class="button ${project.liveUrl ? 'button-secondary' : 'button-primary'}" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>`);
     }
     if (project.liveUrl) {
-      links.push(`<a class="btn btn-outline" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open live app</a>`);
+      links.unshift(`<a class="button button-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Open live app ↗</a>`);
     }
     return links.length ? `<div class="project-detail-actions">${links.join('')}</div>` : '';
   };
@@ -269,13 +449,18 @@
           <div class="container project-not-found">
             <h1>Project not found</h1>
             <p>This project page is not available.</p>
-            <a class="btn btn-primary" href="/#projects">Back to all projects</a>
+            <a class="button button-primary" href="/#projects">Back to all projects</a>
           </div>
         </section>
       `;
       return;
     }
 
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '/#projects');
+    });
+    const order = ["hybrid-llm-hallucination-detection-mitigation","paypilot-ai","document-rag-chatbot","ai-resume-analyzer","meeting-minutes-generator","binance-trading-bot"];
+    const next = projects.find(p => p.slug === order[(order.indexOf(slug) + 1) % order.length]);
     document.title = `${project.title} | Polisetty Prashanth`;
     const description = project.summary.slice(0, 155);
     const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -293,9 +478,9 @@
 
     main.id = 'main-content';
     main.innerHTML = `
-      <section class="project-detail-section${project.slug.startsWith('hybrid-') ? ' verifier-story' : ''}" id="project-detail" aria-labelledby="project-detail-title">
+      <section class="project-detail-section project-story" id="project-detail" aria-labelledby="project-detail-title">
         <div class="container">
-          <a class="project-back-link" href="/#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
+          <a class="project-back-link" href="/#projects">← All projects</a>
           <header class="project-detail-header">
             <span class="project-detail-category">${escapeHtml(project.category)}</span>
             <h1 id="project-detail-title">${escapeHtml(project.title)}</h1>
@@ -303,21 +488,23 @@
             ${renderLinks(project)}
           </header>
 
-          ${project.slug.startsWith('hybrid-') ? `
           <section class="worked" id="example" aria-labelledby="example-title">
-            <span class="eyebrow">Illustrative example</span>
-            <h2 id="example-title">“Sydney is in Australia and is its capital.”</h2>
+            <span class="eyebrow">Worked example</span>
+            <h2 id="example-title">${escapeHtml(project.example[0])}</h2>
             <div class="claim-pair">
-              <article><small>01 / Supported</small><h3>Sydney is in Australia.</h3><p>The location is correct. This part of the answer can stay.</p></article>
-              <article><small>02 / Contradicted</small><h3>Sydney is the capital.</h3><p>Australia’s capital is Canberra. The second claim needs a correction.</p></article>
+              ${[1,4].map((n,i) => `<article>
+                <small>0${i+1} / ${escapeHtml(project.example[n])}</small>
+                <h3>${escapeHtml(project.example[n+1])}</h3>
+                <p>${escapeHtml(project.example[n+2])}</p>
+              </article>`).join('')}
             </div>
-            <p><strong>Revised answer</strong> · Sydney is in Australia. Canberra is the national capital.</p>
-          </section>` : ''}
+            <p>${escapeHtml(project.example[7])}</p>
+          </section>
           <div class="project-detail-layout">
             <div class="project-detail-content">
               ${project.sections.map(renderSection).join('')}
               <section class="project-detail-block project-workflow">
-                <h2>${project.slug.startsWith('hybrid-') ? 'Try the verifier' : 'How the project works'}</h2>
+                <h2>What to check</h2>
                 <ol>${project.workflow.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
               </section>
             </div>
@@ -326,13 +513,16 @@
               <ul class="project-detail-tech">
                 ${project.technologies.map((technology) => `<li>${escapeHtml(technology)}</li>`).join('')}
               </ul>
-              ${project.slug.startsWith('hybrid-') ? `
-                <h2>Project references</h2>
-                <a href="${escapeHtml(project.repoUrl)}/blob/main/README.md" target="_blank" rel="noopener noreferrer">Project README ↗</a>
-                <a href="${escapeHtml(project.repoUrl)}/tree/e8f85bfed58c5df5cedd92bea04e09d61f571862" target="_blank" rel="noopener noreferrer">Deployed code ↗</a>` : ''}
+              <h2>Project references</h2>
+              <a href="${escapeHtml(project.repoUrl)}/blob/main/README.md" target="_blank" rel="noopener noreferrer">Project README ↗</a>
+              <a href="${escapeHtml(project.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.sourceLabel)} ↗</a>
             </aside>
           </div>
           ${renderGallery(project.images)}
+          <nav class="story-next" aria-label="Browse projects">
+            <a class="button button-secondary" href="/#projects">All projects</a>
+            <a href="/${escapeHtml(next.slug)}"><small>Next project</small>${escapeHtml(next.title)} →</a>
+          </nav>
         </div>
       </section>
     `;
