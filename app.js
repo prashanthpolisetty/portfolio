@@ -122,7 +122,8 @@
       drawer.setAttribute('aria-hidden', String(!open));
       drawer.inert = !open;
       trigger.setAttribute('aria-expanded', String(open));
-      if (open) window.setTimeout(() => input.focus(), 100);
+      if (open) input.focus({preventScroll:true});
+      else trigger.focus({preventScroll:true});
     };
     trigger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
     close.addEventListener('click', () => setOpen(false));
@@ -130,37 +131,17 @@
       if (event.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
     });
 
-    const answer = (question) => {
-      const q = question.toLowerCase();
-      if (/hallucin|self-consisten|nli|mitigat/.test(q)) return 'The verifier compares multiple answers and checks individual claims against web sources. <a href="https://huggingface.co/spaces/prash-24/hybrid-llm-verifier" target="_blank" rel="noopener noreferrer">Try the live demo</a> or read the <a href="/hybrid-llm-hallucination-detection-mitigation">case study</a>.';
-      if (/resumate|resume analy/.test(q)) return 'Compare your résumé to a job description in the <a href="https://resumate-prashanth.onrender.com/">Resumate demo</a>. It uses rule-based scoring and does not save reports.';
-      if (/resume|résumé|\bcv\b/.test(q)) return '<a href="/Prashanth_Polisetty_Resume.pdf" download>Download résumé</a>';
-      if (/project|built|work|portfolio/.test(q)) return 'His main projects are the Hybrid LLM Hallucination Detection and Mitigation system, PayPilot-AI, Document RAG Chatbot, AI Resume Analyzer, Meeting Minutes Generator and a Binance Futures Testnet Trading Bot. Open the <a href="/#projects">projects section</a> for links.';
-      if (/experience|intern|tata|mentor|vritt/.test(q)) return 'Prashanth was an AI/ML Intern at VRITTIFY AI (Jul–Oct 2026), previously a Machine Learning Intern at Unified Mentor (May–Jun 2025), and completed industrial engineering training at Tata Advanced Systems Limited in 2023.';
-      if (/skill|technology|tech stack|languages|python/.test(q)) return 'His primary areas are Generative AI and RAG, machine learning, Python backend engineering, databases and vector stores. Technologies include LangChain, Gemini, FastAPI, Python, Scikit-Learn, XGBoost, PostgreSQL, ChromaDB and Docker.';
-      if (/available|internship|opportunit|role|contact|email/.test(q)) return 'He is available for internships and full-time opportunities in AI engineering, Generative AI and Python software development. Email <a href="mailto:polisheetyprashanth246@gmail.com">polisheetyprashanth246@gmail.com</a> or use the <a href="/#contact">contact form</a>.';
-      return 'I can answer verified questions about Prashanth’s projects, technical skills, experience, education and contact details. Try one of the suggested questions.';
-    };
-
-    const send = (text) => {
-      const user = document.createElement('div');
-      user.className = 'chat-message user';
-      user.textContent = text;
-      messages.appendChild(user);
-      const bot = document.createElement('div');
-      bot.className = 'chat-message assistant';
-      bot.innerHTML = answer(text);
-      messages.appendChild(bot);
-      messages.scrollTop = messages.scrollHeight;
-    };
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      send(text);
+    let loading;
+    form.onsubmit = e => e.preventDefault();
+    trigger.addEventListener('click', () => {
+      if (loading) return;
+      loading = Promise.all([import('/guide.mjs'), fetch('/guide.json').then(r => r.json())])
+        .then(([guide, rows]) => guide.start(drawer, rows))
+        .catch(() => {
+          messages.textContent = 'The guide could not load. Close and reopen to retry, or use the résumé below.';
+          loading = null;
+        });
     });
-    document.querySelectorAll('.quick-prompts button').forEach((button) => button.addEventListener('click', () => send(button.dataset.q)));
   }
 
   function initTerminal() {

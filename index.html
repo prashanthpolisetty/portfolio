@@ -269,17 +269,14 @@
   </footer>
 
   <div class="portfolio-tools">
-  <button class="assistant-trigger" id="aiTrigger" type="button" aria-label="Open Ask Prashanth AI" aria-controls="aiDrawer" aria-expanded="false">Ask Prashanth AI</button>
-  <aside class="assistant-drawer" id="aiDrawer" role="dialog" aria-label="Ask Prashanth AI" aria-hidden="true" inert>
-    <header><div><span>Ask Prashanth AI</span><small>Quick answers from this portfolio</small></div><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
-    <div class="assistant-messages" id="aiMessages" aria-live="polite"><div class="chat-message assistant">Ask me about projects, experience, skills or availability.</div></div>
-    <div class="quick-prompts">
-      <button type="button" data-q="What AI projects has Prashanth built?">Projects</button>
-      <button type="button" data-q="Explain his hallucination detection project.">Hallucination project</button>
-      <button type="button" data-q="What is his internship experience?">Experience</button>
-      <button type="button" data-q="How can I contact him?">Contact</button>
-    </div>
-    <form id="aiChatForm"><input id="aiChatInput" type="text" placeholder="Ask a question…" aria-label="Ask a question" maxlength="600"><button type="submit" aria-label="Send">→</button></form>
+  <button class="assistant-trigger" id="aiTrigger" type="button" aria-controls="aiDrawer" aria-expanded="false"><span aria-hidden="true">✦</span> Ask Prashanth <small>AI</small></button>
+  <aside class="assistant-drawer" id="aiDrawer" role="dialog" aria-label="Ask Prashanth" aria-hidden="true" inert>
+    <header><b class="guide-mark" aria-hidden="true">✦</b><div><span>Ask Prashanth</span><small>AI portfolio guide</small></div>
+      <button id="guideReset" type="button" aria-label="Clear conversation" title="Clear conversation">↻</button><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
+    <div class="assistant-messages" id="aiMessages" role="log" aria-live="polite">Loading the portfolio…</div>
+    <div class="quick-prompts" aria-label="Suggested questions"></div>
+    <form id="aiChatForm"><input id="aiChatInput" type="text" placeholder="Ask about Prashanth or a project…" aria-label="Ask a question" autocomplete="off" maxlength="400" required><button type="submit" aria-label="Send question">↑</button></form>
+    <footer>Project questions may go to <a href="https://huggingface.co/spaces/prash-24/ask-prashanth" target="_blank" rel="noopener noreferrer">Hugging Face</a>. Avoid private details. <a href="/Prashanth_Polisetty_Resume.pdf" download>Résumé ↓</a></footer>
   </aside>
 
   <button class="terminal-trigger" id="terminalTrigger" type="button" aria-label="Open developer terminal" title="Open terminal (Ctrl+K)">›_</button>
