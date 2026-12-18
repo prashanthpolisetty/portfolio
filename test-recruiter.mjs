@@ -66,3 +66,11 @@ for(const [q,expected,ctx] of checks){
  if(!expected.test(output)){console.log('Content mismatch',q,hit.id);process.exitCode=1}
 }
 if(!process.exitCode)console.log(checks.length,'content and follow-up checks passed');
+
+for(const question of ['cirtifications','AI projects','education','internships']){
+ const reply=search(rows,question);
+ const items=presentation(reply,question).items;
+ const first=search(rows,'the first one',reply.id,items);
+ if(items[0].href ? first.project!==items[0].href.slice(1) : first.display.items[0].label!==items[0].label)throw Error(question);
+}
+console.log('Displayed order matches all four follow-ups');

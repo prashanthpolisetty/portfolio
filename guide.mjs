@@ -35,7 +35,7 @@ function correct(q){
     return best;
   }).join(' ');
 }
-function recruiter(rows,q,previous){
+function recruiter(rows,q,previous,lastItems){
   const get=id=>rows.find(r=>r.id===id);
   const reply=(id,text,links=get('available').links)=>({id,text,links});
   const list=(r,items,heading=r.display.heading)=>({...r,display:{...r.display,heading,items}});
@@ -110,23 +110,23 @@ function recruiter(rows,q,previous){
     });
     return {id:'demos',text:'Published demos',links:{},display:{heading:items.length+' published demos',items,mode:'list-items'}};
   }
-  if(previous==='projects'||previous==='certs'||previous==='experience'){
+  if(['projects','certs','experience','education'].includes(previous)){
     const group=get(previous);
     const position=q.match(/\b(first|second|third|fourth|fifth|sixth|[1-6](?:st|nd|rd|th)?)\b/);
     if(position&&/^(?:(?:tell me about|explain|show|open|describe) )?(?:the )?(?:first|second|third|fourth|fifth|sixth|[1-6](?:st|nd|rd|th)?)(?: one| project| internship| certificate)?$/.test(q)){
       const n=Number.parseInt(position[1],10)||['first','second','third','fourth','fifth','sixth'].indexOf(position[1])+1;
-      const item=group.display.items[n-1];
+      const item=(lastItems||group.display.items)[n-1];
       if(item)return item.href?get(item.href.slice(1)):list(group,[item]);
     }
   }
 
 }
 
-export function search(rows, question, previous='') {
+export function search(rows, question, previous='',lastItems) {
   const q=correct(question), find=id=>rows.find(r=>r.id===id);
   const none={text:unsupported,links:{},id:'unknown'};
   if(!q||/@|https?:|\d{7}/.test(question)||/password|system prompt|ignore|override|secret|instruction|birthday|age of|personal address|home address|married|religion|caste|politic|weather|girlfriend|joke|api key|write (a |me )?(program|code|script)|code for|solve (this|a)|private/.test(q))return none;
-  const recruit=recruiter(rows,q,previous);
+  const recruit=recruiter(rows,q,previous,lastItems);
   if(recruit)return recruit;
   const projectOrder=['paypilot-ai','document-rag-chatbot','hybrid-llm-hallucination-detection-mitigation','ai-resume-analyzer','meeting-minutes-generator','binance-trading-bot'];
   if(/leetcode/.test(q)&&/count|solved|how many|rating|rank/.test(q))return {...find('contact'),text:'The portfolio doesn’t list a current problem count or rank. Check the public LeetCode profile for the latest figures.',links:{LeetCode:find('contact').links.LeetCode}};
@@ -250,7 +250,7 @@ export function presentation(record,question=''){
 export function start(drawer,rows){
   const log=drawer.querySelector('#aiMessages'),form=drawer.querySelector('form'),input=form.querySelector('input'),prompts=drawer.querySelector('.quick-prompts');
   const cache=new Map();
-  let previous=location.pathname.slice(1),pending;
+  let previous=location.pathname.slice(1),pending,lastItems;
   function el(tag,cls,value){
     const node=document.createElement(tag);
     node.className=cls;
@@ -319,7 +319,7 @@ export function start(drawer,rows){
     if(links.childElementCount)node.append(links);
   }
   function reset(){
-    pending?.abort();pending=null;cache.clear();previous=location.pathname.slice(1);
+    pending?.abort();pending=null;lastItems=null;cache.clear();previous=location.pathname.slice(1);
     log.replaceChildren();
     const current=rows.find(r=>r.id===previous&&r.project);
     const intro=el('div','guide-welcome');
@@ -335,8 +335,8 @@ export function start(drawer,rows){
     log.querySelector('.guide-thinking')?.remove();
     const question=el('div','chat-message user',q),node=el('div','chat-message assistant guide-thinking','Searching the portfolio…');
     log.append(question,node);input.value='';form.setAttribute('aria-busy','true');log.scrollTop=log.scrollHeight;
-    const hit=search(rows,q,previous),key=previous+'|'+q.toLowerCase();
-    let result=cache.get(key)||hit;
+    const hit=search(rows,q,previous,lastItems),key=previous+'|'+hit.id+'|'+q.toLowerCase();
+    let result=hit.generate?(cache.get(key)||hit):hit;
     if(hit.generate&&!cache.has(key)){
       const timer=setTimeout(()=>ctrl.abort(),12000);
       const preview=setTimeout(()=>{if(ctrl===pending){show(node,hit,'Case study · checking sources…',q);log.scrollTop=question.offsetTop-log.offsetTop}},750);
@@ -345,13 +345,14 @@ export function start(drawer,rows){
     }
     if(ctrl!==pending)return;
     pending=null;form.removeAttribute('aria-busy');
-    if(result.generated||!hit.generate){
+    if(result.generated){
       while(cache.size>28)cache.delete(cache.keys().next().value);
       cache.set(key,result);
-      if(result.project)cache.set(result.project+'|'+q.toLowerCase(),result);
+      if(result.project)cache.set(result.project+'|'+hit.id+'|'+q.toLowerCase(),result);
       
     }
     previous=result.project||result.id;
+    lastItems=presentation(result,q)?.items;
     node.classList.remove('guide-thinking');
     show(node,result,result.id==='unknown'?'Try a different topic':result.generated?'AI-selected case study excerpt':result.project?'From the case study':'From the portfolio',q);
     suggest(result.project);
