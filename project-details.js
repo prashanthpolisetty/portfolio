@@ -69,23 +69,23 @@
       category: 'Trustworthy AI',
       summary: 'A model can be consistent and still be wrong. I built a pipeline that checks each claim against web evidence, flags unsupported statements and asks the model to revise them.',
       repoUrl: 'https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection',
-      liveUrl: '',
-      technologies: ['Python', 'FastAPI', 'React 18', 'Vite', 'spaCy', 'DeBERTa-v3 NLI', 'XGBoost', 'Sentence Transformers', 'Gemini API', 'SQLite'],
+      liveUrl: 'https://huggingface.co/spaces/prash-24/hybrid-llm-verifier',
+      technologies: ['Python', 'Qwen 2.5', 'MiniLM', 'DeBERTa-v3 NLI', 'Gradio', 'Hugging Face Spaces'],
       sections: [
         {
-          heading: 'Dual-signal claim verification',
-          paragraphs: ['The system combines internal uncertainty, measured through self-consistency across multiple stochastic generations, with external evidence grounding from authoritative web retrieval and DeBERTa-v3 NLI.']
+          heading: 'How the demo checks an answer',
+          paragraphs: ['Qwen generates a draft. The verifier extracts factual claims, compares additional answers and searches for web evidence in parallel. MiniLM ranks passages and DeBERTa checks whether they support or contradict each claim.']
         },
         {
-          heading: 'Claim-level risk scoring',
-          paragraphs: ['An XGBoost classifier turns a 9-feature vector into a hallucination risk score for each claim. On HaluEval QA and TruthfulQA claim-evidence records, using leakage-safe grouped splits, the project reports 0.9744 accuracy, 0.9697 F1, and 0.9953 AUROC. The Logistic Regression baseline scored 0.9206 F1.']
+          heading: 'Reading the risk label',
+          paragraphs: ['The demo uses evidence and consistency rules. A contradiction raises the risk to high. Missing or conflicting evidence can leave the result unknown. The percentages show how strongly passages support or contradict a claim.']
         },
         {
-          heading: 'Evidence-grounded mitigation',
-          paragraphs: ['When a claim is high-risk, the contradicted claim is highlighted and the same LLM is re-prompted with verified evidence to produce a corrected answer. A FastAPI backend streams pipeline progress with Server-Sent Events and records audits in SQLite; a React 18 + Vite dashboard shows each stage.']
+          heading: 'Checking a correction',
+          paragraphs: ['When a source contradicts a claim, the model can propose a revision. The verifier checks the revision and keeps the original answer visible so you can compare both against the cited passages.']
         }
       ],
-      workflow: ['Generate multiple stochastic answers for self-consistency signals', 'Retrieve authoritative evidence for answer claims', 'Verify claim-evidence pairs with DeBERTa-v3 NLI', 'Score the 9-feature vector with XGBoost', 'Highlight high-risk claims and re-prompt with verified evidence'],
+      workflow: ['Generate a draft answer', 'Extract factual claims', 'Compare samples and retrieve web passages', 'Check each claim against the evidence', 'Display the risk label and check any correction'],
       images: []
     },
     {
@@ -275,10 +275,7 @@
             <p>What is the capital of Australia?</p>
             <details open><summary>1 · Inspect the original claim</summary><p>“Sydney is the capital of Australia.” The claim extractor isolates this statement for verification.</p></details>
             <details><summary>2 · Compare the two signals</summary><p>Repeated answers might agree on Sydney. The <a href="https://www.nca.gov.au/" target="_blank" rel="noopener">National Capital Authority ↗</a> identifies Canberra as the national capital. The evidence contradicts the claim.</p></details>
-            <details><summary>3 · See the revised answer</summary><p>When the classifier flags a claim as high risk, the model receives the evidence and a request to revise the answer.</p><strong>Canberra is the capital of Australia.</strong></details>
-            <p>Claim-level F1 on HaluEval QA and TruthfulQA</p>
-            <div class="metric">Logistic regression <meter value="0.9206" max="1"></meter> 0.9206</div>
-            <div class="metric">Hybrid XGBoost <meter value="0.9697" max="1"></meter> 0.9697</div>
+            <details><summary>3 · See the revised answer</summary><p>When the verifier flags a claim as high risk, the model receives the evidence and a request to revise the answer.</p><strong>Canberra is the capital of Australia.</strong></details>
           </section>` : ''}
           <div class="project-detail-layout">
             <div class="project-detail-content">

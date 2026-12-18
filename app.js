@@ -132,7 +132,7 @@
 
     const answer = (question) => {
       const q = question.toLowerCase();
-      if (/hallucin|self-consisten|nli|mitigat/.test(q)) return 'The Hybrid LLM Hallucination Detection and Mitigation project combines self-consistency across stochastic generations, external evidence retrieval, DeBERTa-v3 NLI verification and an XGBoost claim-risk score. It also re-prompts the LLM with verified evidence for high-risk claims. Verified evaluation results are documented in its <a href="/hybrid-llm-hallucination-detection-mitigation">case study</a>.';
+      if (/hallucin|self-consisten|nli|mitigat/.test(q)) return 'The verifier compares multiple answers and checks individual claims against web sources. <a href="https://huggingface.co/spaces/prash-24/hybrid-llm-verifier" target="_blank" rel="noopener noreferrer">Try the live demo</a> or read the <a href="/hybrid-llm-hallucination-detection-mitigation">case study</a>.';
       if (/resumate|resume analy/.test(q)) return 'Compare your résumé to a job description in the <a href="https://resumate-prashanth.onrender.com/">Resumate demo</a>. It uses rule-based scoring and does not save reports.';
       if (/resume|résumé|\bcv\b/.test(q)) return '<a href="/Prashanth_Polisetty_Resume.pdf" download>Download résumé</a>';
       if (/project|built|work|portfolio/.test(q)) return 'His main projects are the Hybrid LLM Hallucination Detection and Mitigation system, PayPilot-AI, Document RAG Chatbot, AI Resume Analyzer, Meeting Minutes Generator and a Binance Futures Testnet Trading Bot. Open the <a href="/#projects">projects section</a> for links.';
