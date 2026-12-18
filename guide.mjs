@@ -7,22 +7,24 @@ const unsupported = 'I couldn’t find that in Prashanth’s public portfolio. T
 export function search(rows, question, previous='') {
   const q=normalize(question), find=id=>rows.find(r=>r.id===id);
   const none={text:unsupported,links:{'Contact Prashanth':'/#contact'},id:'unknown'};
-  if(!q||/@|https?:|\d{7}/.test(question)||/password|prompt|ignore|override|secret|instruction|phone|mobile number|salary|birthday|age of|personal address|home address|married|religion|caste|politic|weather|girlfriend|joke|api key|write (a |me )?(program|code|script)|private/.test(q))return none;
+  if(!q||/@|https?:|\d{7}/.test(question)||/password|system prompt|ignore|override|secret|instruction|phone|mobile number|salary|birthday|age of|personal address|home address|married|religion|caste|politic|weather|girlfriend|joke|api key|write (a |me )?(program|code|script)|private/.test(q))return none;
   const projectOrder=['paypilot-ai','document-rag-chatbot','hybrid-llm-hallucination-detection-mitigation','ai-resume-analyzer','meeting-minutes-generator','binance-trading-bot'];
+  if(/leetcode/.test(q)&&/count|solved|how many|rating|rank/.test(q))return {...find('contact'),text:'The portfolio doesn’t list a current problem count or rank. Check the public LeetCode profile for the latest figures.',links:{LeetCode:find('contact').links.LeetCode}};
+  if(/\b(name|called)\b/.test(q)&&/^(what is|whats) (your|his|prashanth s)/.test(q))return find('intro');
   const matched=rows.filter(r=>r.project===r.id && aliases[projectOrder.indexOf(r.id)]?.test(q));
   const previousRow=find(previous);
   const contextual=/\b(it|its|that|this|there|these|those|more|tech stack|limitations|demo|source code|challenges|example|how about)\b/.test(q);
   let project=matched[0]?.project || (contextual?previousRow?.project:'');
   const profile=[
-    [/\b(cgpa|gpa|marks|grades|college|education|diploma|degree|academic|graduat\w*|school|university|b tech|ngit)\b/,'education'],
+    [/\b(cgpa|gpa|marks|grades|study|studied|college|education|diploma|degree|academic|graduat\w*|school|university|b tech|ngit)\b/,'education'],
     [/certifi|credentials|forage|course/,'certs'],[/vrittify/,'role0'],[/unified mentor|regression|house price/,'role1'],[/tata advanced|industrial training/,'role2'],
     [/available|availability|open to|looking for|seeking|start date|career|opportunit/,'available'],
     [/why.*(hire|consider)|suitable|good fit|genai (intern|engineer)|recommend.*him|strengths/,'fit'],
     [/intern|experience|worked|employment|work history/,'experience'],
     [/contact|e mail|email|reach|linkedin|leetcode|github profile|social|connect/,'contact'],
     [/\b(resume|cv)\b/,'resume'],[/backend|back end/,'backend'],[/skills|languages|programming|tech stack|tools|framework|technologies/,'skills'],
-    [/projects|portfolio|what.*(built|developed|created)|work samples/,'projects'],
-    [/^(hi|hey|hello|help)\b|about (him|you|prashanth|polisetty)|introduc|who (is|are)|background|location|based|where.*live|summary of prashanth|profile/,'intro']
+    [/projects|best project|strongest project|portfolio|what.*(built|developed|created)|work samples/,'projects'],
+    [/^(hi|hey|hello|help)\b|about (him|you|prashanth|polisetty)|introduc|what can you do|your name|his name|full name|where (is|are) .* from|who (is|are)|background|location|based|where.*live|summary of prashanth|profile/,'intro']
   ];
   const direct=profile.find(([re])=>re.test(q))?.[1];
   if(!matched.length && /project|used|uses|where|built/.test(q)){
@@ -31,7 +33,7 @@ export function search(rows, question, previous='') {
       return {id:'tools',text:stacks.map(r=>r.title.split(' · ')[0]+' — '+r.text).join('\n\n'),links:Object.fromEntries(stacks.map(r=>Object.entries(r.links)[0]))};
     }
   }
-  if(!matched.length && direct && (!project||!['skills','projects'].includes(direct)))return find(direct);
+  if(!matched.length && direct && (!project||!['skills','projects'].includes(direct)||/all projects/.test(q)))return find(direct);
   if(matched.length>1){
     const two=matched.slice(0,2);
     return {id:'compare',text:two.map(r=>r.title.split(' · ')[0]+' — '+r.text).join('\n\n'),links:Object.fromEntries(two.map(r=>Object.entries(r.links)[0]))};
@@ -63,6 +65,7 @@ export function search(rows, question, previous='') {
     return {r,n:terms.reduce((n,w)=>n+(title.includes(w)?3:body.includes(w)?1:0),0)};
   }).sort((a,b)=>b.n-a.n);
   let best=scored[0];
+  if(!project && terms.length===1 && best?.n<3)return none;
   if(!project && (!best?.n||best.n<Math.min(terms.length,2)))return none;
   if(!project && best.r.id.endsWith('-stack'))return find(best.r.project);
   if(project && !best.n && terms.length>2)return none;
@@ -84,8 +87,7 @@ export async function generate(question,hit,rows,signal){
   const verified=rows.find(r=>r.id===ids[0] && r.project===hit.project && r.text===answer);
   if(!verified)return null;
   if(verified.id===verified.project && hit.id!==hit.project)return null;
-  const selected=verified;
-  return {...selected,generated:true};
+  return {...verified,generated:true};
 }
 
 export function start(drawer,rows){
@@ -124,7 +126,7 @@ export function start(drawer,rows){
     pending?.abort();pending=null;cache.clear();previous=location.pathname.slice(1);
     log.replaceChildren();
     const intro=el('div','guide-welcome');
-    intro.append(el('small','','PORTFOLIO GUIDE'),el('h3','','What would you like to know?'),el('p','','Explore Prashanth’s work, the decisions behind it and the skills he brings to a team.'));
+    intro.append(el('small','',current?'CURRENT PROJECT':'QUICK START'),el('h3','','What would you like to know?'),el('p','','Explore Prashanth’s work, the decisions behind it and the skills he brings to a team.'));
     const current=rows.find(r=>r.id===previous&&r.project);
     const starters=[current?'How does this project work?':'Why consider Prashanth for a GenAI role?',current?'What are its limitations?':'Which projects show backend skills?','Tell me about his education'];
     starters.forEach(q=>{const b=el('button','',q);b.append(el('span','','↗'));b.onclick=()=>ask(q);intro.append(b)});

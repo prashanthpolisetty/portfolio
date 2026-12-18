@@ -20,3 +20,4 @@ assert.equal(await generate('Explain the RAG chatbot',hit,rows),null);
 mock(hit.text);
 assert.equal((await generate('Explain the RAG chatbot',hit,rows)).text,hit.text);
 console.log('Source validation checks passed');
+for(const [q,id] of [['What is your name?','intro'],['Where is he from?','intro'],['Where did he study?','education'],['Tell me about his family','unknown'],['What can you do?','intro']])assert.equal(search(rows,q).id,id);

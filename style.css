@@ -352,7 +352,7 @@ footer { border-top: 1px solid var(--border); }.footer-inner { height: 80px; dis
 #aiTrigger span { font-size:19px; }
 #aiTrigger small { font:600 11px var(--mono); border-radius:6px; padding:3px 5px; background:#ffffff25; }
 #aiTrigger:hover { background:#3730a3; }
-#aiDrawer { width:min(426px,calc(100vw - 28px)); height:628px; max-height:calc(100dvh - 110px); grid-template-rows:auto minmax(0,1fr) auto auto auto; overflow:hidden; text-align:left; border-radius:21px; box-shadow:0 18px 80px #05052042; color:var(--text); }
+#aiDrawer { width:min(426px,calc(100% - 28px)); height:628px; max-height:calc(100dvh - 110px); grid-template-rows:auto minmax(0,1fr) auto auto auto; overflow:hidden; text-align:left; border-radius:21px; box-shadow:0 18px 80px #05052042; color:var(--text); }
 #aiDrawer header { gap:10px; padding:0 16px; }
 #aiDrawer header div { margin-right:auto; }
 #aiDrawer header button { min-width:32px; height:36px; border-radius:9px; }
