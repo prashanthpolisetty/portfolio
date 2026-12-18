@@ -409,3 +409,8 @@ footer { border-top: 1px solid var(--border); }.footer-inner { height: 80px; dis
 #aiMessages :is(.guide-tasks,.guide-bullets) li::marker { color:var(--accent); }
 #aiMessages .guide-tags { display:flex; flex-wrap:wrap; gap:6px; }
 #aiMessages .guide-tags li { background:var(--card); border:1px solid var(--border); border-radius:7px; padding:4px 8px; font-size:12px; }
+#aiDrawer .guide-links button {
+  background:var(--card); color:var(--accent); font-size:13px; font-weight:600;
+  padding:8px 10px; border:1px solid var(--border); border-radius:9px;
+}
+#aiDrawer .guide-links button:hover { border-color:var(--accent); }

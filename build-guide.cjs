@@ -11,13 +11,14 @@ function add(id,title,keywords,text,links,project='') {
   records.push({id,title,keywords,text,links,project});
 }
 const resume=html.match(/class="nav-cv" href="([^"]+)"/)[1];
+const experienceProof=html.match(/class="inline-link" href="([^"]+)"[^>]*>View experience letter/)[1];
 const mail=html.match(/mailto:([^"]+)/)[1];
 const education=group('education-list').slice(0,3),experience=group('timeline'),skills=group('skills-grid').map(x=>x.slice(3));
 const contact={Email:'mailto:'+mail,LinkedIn:html.match(/href="(https:\/\/linkedin.com\/in\/[^"]+)/)[1],GitHub:html.match(/href="(https:\/\/github.com\/[^"/]+)"/)[1],LeetCode:html.match(/href="(https:\/\/leetcode.com\/u\/[^"]+)/)[1]};
 const profile={About:'/#about','Résumé':resume};
 add('intro','About Prashanth','introduction overview profile who background about yourself location Hyderabad','Polisetty Prashanth is a final-year Computer Science student specialising in AI and ML at Neil Gogte Institute of Technology in Hyderabad. He builds Python applications for document search, AI answer verification and workflow automation. He graduates in 2027.',profile);
 add('education','Education','degree graduation college grades cgpa diploma marks school academic qualification percentage university',education.join('. '),{Education:'/#education'});
-add('experience','Experience','internships work history jobs training responsibilities companies',experience.join('\n\n'),{Experience:'/#experience','Résumé':resume});
+add('experience','Experience','internships work history jobs training responsibilities companies',experience.join('\n\n'),{Experience:'/#experience','Résumé':resume,'Experience letter':experienceProof});
 experience.forEach((t,i)=>add('role'+i,'Work experience','internship employer responsibilities',t,{Experience:'/#experience'}));
 add('skills','Skills','tech stack skills languages tools frameworks programming technical strengths',skills.join('\n'),{Skills:'/#skills','Résumé':resume});
 add('certs','Credentials','certificates certifications courses achievements credentials simulation',group('certifications').join('\n'),{Credentials:'/#education'});
