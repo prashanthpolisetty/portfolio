@@ -67,25 +67,60 @@
       slug: 'hybrid-llm-hallucination-detection-mitigation',
       title: 'Hybrid LLM Hallucination Detection & Mitigation',
       category: 'Trustworthy AI',
-      summary: 'A model can be consistent and still be wrong. I built a pipeline that checks each claim against web evidence, flags unsupported statements and asks the model to revise them.',
-      repoUrl: 'https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection',
-      liveUrl: 'https://huggingface.co/spaces/prash-24/hybrid-llm-verifier',
-      technologies: ['Python', 'Qwen 2.5', 'MiniLM', 'DeBERTa-v3 NLI', 'Gradio', 'Hugging Face Spaces'],
+      summary: "If an AI gives the same wrong answer three times, how would you know? I built this verifier to check the facts behind a response. It shows which claims the sources support, where they disagree and what the model would change.",
+      repoUrl: "https://github.com/prashanthpolisetty/Hybrid-LLM-Hallucination-Detection",
+      liveUrl: "https://huggingface.co/spaces/prash-24/hybrid-llm-verifier",
+      technologies: [
+        "Python",
+        "Qwen 2.5 · 0.5B",
+        "spaCy",
+        "MiniLM",
+        "DeBERTa-v3 NLI",
+        "Gradio",
+        "Hugging Face Spaces"
+      ],
       sections: [
         {
-          heading: 'How the demo checks an answer',
-          paragraphs: ['Qwen generates a draft. The verifier extracts factual claims, compares additional answers and searches for web evidence in parallel. MiniLM ranks passages and DeBERTa checks whether they support or contradict each claim.']
+          "heading": "Why I check one claim at a time",
+          "paragraphs": [
+            "A single answer can get the place right and the date wrong. Giving the whole paragraph one score leaves the reader guessing which part to trust. I wanted someone reading the answer to be able to point to a sentence, open its sources and decide whether the evidence holds up.",
+            "The verifier keeps the first answer on screen and uses spaCy to split it into factual statements. That step runs locally, so extracting claims doesn’t require another request to the language model."
+          ]
         },
         {
-          heading: 'Reading the risk label',
-          paragraphs: ['The demo uses evidence and consistency rules. A contradiction raises the risk to high. Missing or conflicting evidence can leave the result unknown. The percentages show how strongly passages support or contradict a claim.']
+          "heading": "What the model repeats and what the sources say",
+          "paragraphs": [
+            "I use two checks because they catch different problems. First, I ask the model the same question again and compare the meaning of its answers. If the details keep changing, that’s a reason to look closer. A repeated mistake can still pass this check.",
+            "At the same time, the verifier searches the web. MiniLM ranks passages by relevance. DeBERTa then compares each passage with the claim and decides whether it supports it, contradicts it or gives too little information. A page about Sydney can be relevant to a question about Australia without saying anything about its capital."
+          ]
         },
         {
-          heading: 'Checking a correction',
-          paragraphs: ['When a source contradicts a claim, the model can propose a revision. The verifier checks the revision and keeps the original answer visible so you can compare both against the cited passages.']
+          "heading": "When to correct an answer",
+          "paragraphs": [
+            "A clear contradiction raises the risk for the original answer. The model receives the conflicting evidence and can suggest a correction. I run the revised claims through verification again and keep the original alongside the proposal so the reader can see exactly what changed.",
+            "When retrieval fails or sources disagree, the app can leave a claim unverified. The support and contradiction bars show the strongest passage scores. They don’t tell you the probability that the entire answer is true."
+          ]
+        },
+        {
+          "heading": "Keeping the demo practical",
+          "paragraphs": [
+            "I grouped the two comparison samples into a single generation call and let web retrieval run alongside it. In a live test, the Australia question took two generation calls in total, including the draft. A correction can require more work.",
+            "The public demo runs Qwen on Hugging Face Spaces. Visitors can see a draft while the checks run, then inspect the cited passages, generation count and time spent at each stage. Two pages from the same website count as one domain."
+          ]
+        },
+        {
+          "heading": "What I learned from evaluation",
+          "paragraphs": [
+            "In the original XGBoost experiment, the training code used the target labels to construct some of the consistency features. That gave the classifier information it wouldn’t have for a new question. I withdrew the accuracy claim and use evidence and consistency rules in the live demo.",
+            "The next step is to measure consistency from independently generated answers and evaluate on questions held out from training. I would also test live retrieval separately, since a benchmark that supplies the relevant passage skips the challenge of finding it."
+          ]
         }
       ],
-      workflow: ['Generate a draft answer', 'Extract factual claims', 'Compare samples and retrieve web passages', 'Check each claim against the evidence', 'Display the risk label and check any correction'],
+      workflow: [
+        "Open the demo and choose a sample question.",
+        "Compare the draft with the claim verdicts and expand a cited passage.",
+        "Check how many separate domains supplied the evidence. If the verdict is unknown, look for missing or conflicting sources."
+      ],
       images: []
     },
     {
@@ -258,7 +293,7 @@
 
     main.id = 'main-content';
     main.innerHTML = `
-      <section class="project-detail-section" id="project-detail" aria-labelledby="project-detail-title">
+      <section class="project-detail-section${project.slug.startsWith('hybrid-') ? ' verifier-story' : ''}" id="project-detail" aria-labelledby="project-detail-title">
         <div class="container">
           <a class="project-back-link" href="/#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
           <header class="project-detail-header">
@@ -269,27 +304,32 @@
           </header>
 
           ${project.slug.startsWith('hybrid-') ? `
-          <section class="worked" id="example">
-            <span class="eyebrow">Illustrative example · no live inference</span>
-            <h2>How a claim gets corrected</h2>
-            <p>What is the capital of Australia?</p>
-            <details open><summary>1 · Inspect the original claim</summary><p>“Sydney is the capital of Australia.” The claim extractor isolates this statement for verification.</p></details>
-            <details><summary>2 · Compare the two signals</summary><p>Repeated answers might agree on Sydney. The <a href="https://www.nca.gov.au/" target="_blank" rel="noopener">National Capital Authority ↗</a> identifies Canberra as the national capital. The evidence contradicts the claim.</p></details>
-            <details><summary>3 · See the revised answer</summary><p>When the verifier flags a claim as high risk, the model receives the evidence and a request to revise the answer.</p><strong>Canberra is the capital of Australia.</strong></details>
+          <section class="worked" id="example" aria-labelledby="example-title">
+            <span class="eyebrow">Illustrative example</span>
+            <h2 id="example-title">“Sydney is in Australia and is its capital.”</h2>
+            <div class="claim-pair">
+              <article><small>01 / Supported</small><h3>Sydney is in Australia.</h3><p>The location is correct. This part of the answer can stay.</p></article>
+              <article><small>02 / Contradicted</small><h3>Sydney is the capital.</h3><p>Australia’s capital is Canberra. The second claim needs a correction.</p></article>
+            </div>
+            <p><strong>Revised answer</strong> · Sydney is in Australia. Canberra is the national capital.</p>
           </section>` : ''}
           <div class="project-detail-layout">
             <div class="project-detail-content">
               ${project.sections.map(renderSection).join('')}
               <section class="project-detail-block project-workflow">
-                <h2>How the project works</h2>
+                <h2>${project.slug.startsWith('hybrid-') ? 'Try the verifier' : 'How the project works'}</h2>
                 <ol>${project.workflow.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
               </section>
             </div>
             <aside class="project-detail-sidebar" aria-label="Project technologies">
-              <h2>Technology stack</h2>
+              <h2>${project.slug.startsWith('hybrid-') ? 'Live demo stack' : 'Technology stack'}</h2>
               <ul class="project-detail-tech">
                 ${project.technologies.map((technology) => `<li>${escapeHtml(technology)}</li>`).join('')}
               </ul>
+              ${project.slug.startsWith('hybrid-') ? `
+                <h2>Project references</h2>
+                <a href="${escapeHtml(project.repoUrl)}/blob/main/README.md" target="_blank" rel="noopener noreferrer">Project README ↗</a>
+                <a href="${escapeHtml(project.repoUrl)}/tree/e8f85bfed58c5df5cedd92bea04e09d61f571862" target="_blank" rel="noopener noreferrer">Deployed code ↗</a>` : ''}
             </aside>
           </div>
           ${renderGallery(project.images)}
