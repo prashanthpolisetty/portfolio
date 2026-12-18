@@ -389,3 +389,23 @@ footer { border-top: 1px solid var(--border); }.footer-inner { height: 80px; dis
   #aiTrigger[aria-expanded="true"] { visibility:hidden; }
   #aiDrawer input { font-size:16px; }
 }
+
+/* Portfolio answers use source fields, not raw Markdown. */
+#aiMessages .guide-heading { display:block; font-size:15px; line-height:1.35; }
+#aiMessages .guide-list { margin:8px 0 0; padding:0; list-style:none; white-space:normal; line-height:1.45; }
+#aiMessages .guide-list-items > li { padding:9px 0 9px 15px; position:relative; }
+#aiMessages .guide-list-items > li + li { border-top:1px solid var(--border); }
+#aiMessages .guide-list-items > li::before { position:absolute; content:""; left:0; top:16px; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+#aiMessages .guide-list-items > li:first-child { padding-top:4px; }
+#aiMessages .guide-list-items > li:first-child::before { top:11px; }
+#aiMessages .guide-list-items > li:last-child { padding-bottom:0; }
+#aiMessages .guide-label { font-weight:650; }
+#aiMessages a.guide-label { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+#aiMessages .guide-detail { margin-top:2px; font-size:13px; }
+#aiMessages .guide-info { display:flex; align-items:center; flex-wrap:wrap; gap:3px 12px; color:var(--muted); font-size:12px; margin-top:4px; font-variant-numeric:tabular-nums; }
+#aiMessages .guide-info strong { color:var(--accent); }
+#aiMessages :is(.guide-tasks,.guide-bullets) { list-style:disc; padding-left:16px; font-size:13px; }
+#aiMessages :is(.guide-tasks,.guide-bullets) li { margin-top:7px; }
+#aiMessages :is(.guide-tasks,.guide-bullets) li::marker { color:var(--accent); }
+#aiMessages .guide-tags { display:flex; flex-wrap:wrap; gap:6px; }
+#aiMessages .guide-tags li { background:var(--card); border:1px solid var(--border); border-radius:7px; padding:4px 8px; font-size:12px; }

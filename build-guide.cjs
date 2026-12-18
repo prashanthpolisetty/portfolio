@@ -41,4 +41,39 @@ for(const p of projects) {
 }
 add('projects','Projects','portfolio projects list developed built all','Explore the six projects below. The verifier checks factual claims, the RAG chatbot searches files and PayPilot handles approval for test purchases. The other three cover résumé scoring, meeting summaries and testnet orders.',catalog);
 if(!records.every(r=>r.text && r.title && r.keywords) || !projects.length) throw Error('Missing portfolio data');
+// Keep source fields separate for the chat renderer. The retrieval text stays intact.
+const row = id => records.find(r=>r.id===id);
+function articles(cls) {
+  const section=html.split('class="'+cls+'">')[1].split('</section>')[0];
+  return [...section.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(([,markup])=>{
+    const fields=tag=>[...markup.matchAll(new RegExp("<"+tag+"(?: [^>]*)?>(.*?)</"+tag+">","gs"))].map(m=>clean(m[1]));
+    return {title:fields('h3')[0],date:fields('time')[0],score:fields('strong')[0],notes:fields('p'),tasks:fields('li'),kind:fields('span')[0]};
+  });
+}
+function format(id,heading,items,mode='list-items'){
+  if(!items.length||items.some(i=>!i.label))throw Error('Missing fields for '+id);
+  row(id).display={heading,items,mode};
+}
+format('education','Education',articles('education-list').filter(a=>a.score).map(a=>({
+  label:a.title,body:a.notes[0],meta:a.date,score:a.score
+})));
+const roles=articles('timeline').map(a=>({
+  label:a.title,meta:a.date,body:a.notes[0],tasks:[...a.tasks,...a.notes.slice(1)]
+}));
+format('experience','Experience',roles);
+roles.forEach((r,i)=>format('role'+i,'Experience',[r]));
+format('skills','Technical skills',articles('skills-grid').map(a=>({label:a.title,body:a.notes[0]})));
+format('certs','Certifications & credentials',articles('certifications').map(a=>({
+  label:a.title,body:[a.kind,...a.notes].join(' · ')
+})));
+format('projects','Projects',projects.map(p=>{
+  const card=html.split('data-project-slug="'+p.slug+'"')[1]?.split('</article>')[0].split('class="project-content"')[1];
+  return {label:names[Object.keys(aliases).indexOf(p.slug)]||p.title,href:'/'+p.slug,body:card?clean(card.match(/<p>(.*?)<\/p>/s)[1]):p.summary};
+}));
+for(const p of projects){
+  const e=p.example;
+  format(p.slug+'-stack',row(p.slug).title.split(' · ')[0]+' tech stack',p.technologies.map(label=>({label})),'tags');
+  format(p.slug+'-example',e[0],[{label:e[1]+' · '+e[2],body:e[3]},{label:e[4]+' · '+e[5],body:e[6]},{label:'Takeaway',body:e[7]}]);
+}
+
 fs.writeFileSync('guide.json', JSON.stringify(records));

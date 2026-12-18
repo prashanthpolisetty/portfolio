@@ -16,7 +16,7 @@ export function search(rows, question, previous='') {
   const contextual=/\b(it|its|that|this|there|these|those|more|tech stack|limitations|demo|source code|challenges|example|how about)\b/.test(q);
   let project=matched[0]?.project || (contextual?previousRow?.project:'');
   const profile=[
-    [/\b(cgpa|gpa|marks|grades|study|studied|college|education|diploma|degree|academic|graduat\w*|school|university|b tech|ngit)\b/,'education'],
+    [/\b(cgpa|gpa|marks|grades|study|studied|college|education|educational|qualifications?|academics|btech|ssc|10th|diploma|degree|academic|graduat\w*|school|university|b tech|ngit)\b/,'education'],
     [/certifi|credentials|forage|course/,'certs'],[/vrittify/,'role0'],[/unified mentor|regression|house price/,'role1'],[/tata advanced|industrial training/,'role2'],
     [/available|availability|open to|looking for|seeking|start date|career|opportunit/,'available'],
     [/why.*(hire|consider)|suitable|good fit|genai (intern|engineer)|recommend.*him|strengths/,'fit'],
@@ -58,7 +58,7 @@ export function search(rows, question, previous='') {
     const section=hints[project]?.find(([re])=>re.test(q));
     if(section && sections[section[1]])return sections[section[1]];
   }
-  const terms=tokens(q).filter(w=>!project||!tokens(find(project).keywords).includes(w));
+  const terms=tokens(q.replace(/in (bullet )?points|one by one|point wise|in bullets/g,'')).filter(w=>!project||!tokens(find(project).keywords).includes(w));
   const candidates=rows.filter(r=>!r.id.endsWith('-example')&&(!project||r.project===project));
   const scored=candidates.map(r=>{
     const title=tokens(r.title+' '+r.keywords),body=tokens(r.text);
@@ -90,6 +90,34 @@ export async function generate(question,hit,rows,signal){
   return {...verified,generated:true};
 }
 
+// Formatting is local. Keep the model's exact source-text check independent of layout.
+export function presentation(record,question=''){
+  const q=normalize(question);
+  if(record.display){
+    const d=record.display;
+    if(record.id==='education'&&!/all|history|background|education details/.test(q)){
+      const tests=[/b tech|btech|ngit|undergrad|graduation/,/diploma|citd/,/secondary|school|ssc|10th|tenth/];
+      const selected=d.items.filter((_,i)=>tests[i]?.test(q));
+      if(selected.length)return {...d,items:selected};
+      if(/cgpa|gpa/.test(q)&&!/grades|scores|marks/.test(q))return {...d,items:d.items.slice(0,1)};
+    }
+    return d;
+  }
+  if(['tools','compare'].includes(record.id)){
+    return {heading:record.id==='compare'?'Project comparison':'Matching projects',items:record.text.split('\n\n').map(line=>{
+      const [label,...body]=line.split(' — ');
+      return {label,body:body.join(' — ')};
+    })};
+  }
+  const explicit=/bullet|point wise|points|list format|one by one|step by step/.test(q);
+  if(record.id==='unknown'||(!explicit&&!record.project&&!['backend','fit'].includes(record.id)))return null;
+  const sentences=globalThis.Intl?.Segmenter
+    ?Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(record.text),x=>x.segment.trim()).filter(Boolean)
+    :record.text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+  if(sentences.length<2||(!explicit&&record.project&&record.text.length<270))return null;
+  return {heading:record.title,mode:'bullets',items:sentences.map(body=>({body}))};
+}
+
 export function start(drawer,rows){
   const log=drawer.querySelector('#aiMessages'),form=drawer.querySelector('form'),input=form.querySelector('input'),prompts=drawer.querySelector('.quick-prompts');
   const cache=new Map();
@@ -109,10 +137,39 @@ export function start(drawer,rows){
       const b=el('button','',label);b.type='button';b.onclick=()=>ask(q);prompts.append(b);
     }
   }
-  function show(node,record,source){
-    node.replaceChildren(el('small','guide-origin',source),el('div','guide-copy',record.text));
+  function show(node,record,source,query){
+    const layout=presentation(record,query);
+    node.replaceChildren(el('small','guide-origin',source));
+    if(!layout)node.append(el('div','guide-copy',record.text));
+    else {
+      const list=el('ul','guide-list guide-'+(layout.mode||'list-items'));
+      node.append(el('strong','guide-heading',layout.heading),list);
+      for(const item of layout.items){
+        const li=el('li','guide-item');
+        if(item.label){
+          const linked=/^\/[a-z0-9-]+$/.test(item.href||'');
+          const label=el(linked?'a':'strong','guide-label',item.label);
+          if(linked)label.href=item.href;
+          li.append(label);
+        }
+        if(item.body)li.append(el('div','guide-detail',item.body));
+        if(item.meta||item.score){
+          const info=el('div','guide-info');
+          if(item.meta)info.append(el('span','',item.meta));
+          if(item.score)info.append(el('strong','',item.score));
+          li.append(info);
+        }
+        if(item.tasks?.length){
+          const tasks=el('ul','guide-tasks');
+          item.tasks.forEach(t=>tasks.append(el('li','',t)));
+          li.append(tasks);
+        }
+        list.append(li);
+      }
+    }
     const links=el('div','guide-links');
     for(const [name,href] of Object.entries(record.links)){
+      if(layout?.items.some(item=>item.href===href))continue;
       if(!/^(\/(?!\/)|https:\/\/|mailto:)/.test(href))continue;
       const a=el('a','',name+(href.startsWith('https:')?' ↗':''));
       a.href=href;
@@ -120,7 +177,7 @@ export function start(drawer,rows){
       if(name==='Résumé')a.download='Prashanth_Polisetty_Resume.pdf';
       links.append(a);
     }
-    node.append(links);
+    if(links.childElementCount)node.append(links);
   }
   function reset(){
     pending?.abort();pending=null;cache.clear();previous=location.pathname.slice(1);
@@ -143,7 +200,7 @@ export function start(drawer,rows){
     let result=cache.get(key)||hit;
     if(hit.generate&&!cache.has(key)){
       const timer=setTimeout(()=>ctrl.abort(),12000);
-      const preview=setTimeout(()=>{if(ctrl===pending){show(node,hit,'Case study · checking sources…');log.scrollTop=question.offsetTop-log.offsetTop}},750);
+      const preview=setTimeout(()=>{if(ctrl===pending){show(node,hit,'Case study · checking sources…',q);log.scrollTop=question.offsetTop-log.offsetTop}},750);
       try{result=await generate(q,hit,rows,ctrl.signal)||hit}catch{result=hit}
       finally{clearTimeout(timer);clearTimeout(preview)}
     }
@@ -156,7 +213,7 @@ export function start(drawer,rows){
     }
     previous=result.project||'';
     node.classList.remove('guide-thinking');
-    show(node,result,result.generated?'AI-selected case study excerpt':result.project?'From the case study':'From the portfolio');
+    show(node,result,result.generated?'AI-selected case study excerpt':result.project?'From the case study':'From the portfolio',q);
     suggest(previous);
     log.scrollTop=Math.max(0,question.offsetTop-log.offsetTop-8);
   }

@@ -29,3 +29,22 @@ for(const pathname of ['/',...rows.filter(r=>r.project===r.id).map(r=>'/'+r.id)]
  start(element(),rows);
 }
 console.log('Guide startup passed on all routes');
+const {presentation}=await import('./guide.mjs');
+const view=(q,ctx)=>presentation(search(rows,q,ctx),q);
+const edu=view('List my educational qualifications');
+assert.equal(edu.mode,'list-items');
+assert.deepEqual(edu.items.map(i=>i.score),['CGPA 8.31 / 10','74.15%','CGPA 9.8 / 10']);
+assert.equal(view('What was his diploma percentage?').items[0].score,'74.15%');
+assert.equal(view('What is his CGPA?').items.length,1);
+assert.equal(view('What are his skills?').items.length,6);
+assert.equal(view('Tell me about his experience').items[1].tasks.length,2);
+assert.equal(view('List all projects').items.filter(x=>x.href).length,6);
+assert.equal(view('What certifications does he have?').items.length,5);
+assert.equal(view('Tech stack','paypilot-ai').mode,'tags');
+assert.equal(view('Show me an example','document-rag-chatbot').items.length,3);
+assert.equal(view('What are his backend projects?').mode,'bullets');
+assert.equal(view('What is his email?'),null);
+assert.equal(view('Who is Prashanth?'),null);
+assert.equal(view('Introduce Prashanth in points').items.length,3);
+assert.equal(view('Compare PayPilot and Resumate').items.length,2);
+console.log('Answer layout tests passed');
