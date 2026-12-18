@@ -9,3 +9,14 @@ for(const r of rows.filter(r=>r.project===r.id)){
   assert.ok(search(rows,'What are its limitations?',r.id).text);
 }
 console.log('All retrieval tests passed');
+assert.match(search(rows,'How are passages retrieved in the document RAG chatbot?').text,/eight passages/);
+assert.match(search(rows,'Which tool reads Word documents in the RAG chatbot?').text,/python-docx/);
+assert.match(search(rows,'How does PayPilot handle a cart change after approval?').text,/cart version/);
+const {generate}=await import('./guide.mjs');
+const hit=search(rows,'Explain the RAG chatbot');
+const mock=answer=>{global.fetch=async()=>({ok:true,json:async()=>({event_id:'abc'}),text:async()=>'event: complete\ndata: '+JSON.stringify([JSON.stringify({answer,ids:[hit.id]})])+'\n\n'})};
+mock('PyCharm reads Word files.');
+assert.equal(await generate('Explain the RAG chatbot',hit,rows),null);
+mock(hit.text);
+assert.equal((await generate('Explain the RAG chatbot',hit,rows)).text,hit.text);
+console.log('Source validation checks passed');

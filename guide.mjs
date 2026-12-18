@@ -8,7 +8,8 @@ export function search(rows, question, previous='') {
   const q=normalize(question), find=id=>rows.find(r=>r.id===id);
   const none={text:unsupported,links:{'Contact Prashanth':'/#contact'},id:'unknown'};
   if(!q||/@|https?:|\d{7}/.test(question)||/password|prompt|ignore|override|secret|instruction|phone|mobile number|salary|birthday|age of|personal address|home address|married|religion|caste|politic|weather|girlfriend|joke|api key|write (a |me )?(program|code|script)|private/.test(q))return none;
-  const matched=rows.filter(r=>r.project===r.id).filter((r,i)=>aliases[i]?.test(q));
+  const projectOrder=['paypilot-ai','document-rag-chatbot','hybrid-llm-hallucination-detection-mitigation','ai-resume-analyzer','meeting-minutes-generator','binance-trading-bot'];
+  const matched=rows.filter(r=>r.project===r.id && aliases[projectOrder.indexOf(r.id)]?.test(q));
   const previousRow=find(previous);
   const contextual=/\b(it|its|that|this|there|these|those|more|tech stack|limitations|demo|source code|challenges|example|how about)\b/.test(q);
   let project=matched[0]?.project || (contextual?previousRow?.project:'');
@@ -42,6 +43,19 @@ export function search(rows, question, previous='') {
     return {...parts.at(-1),generate:true};
   }
   if(project && /demo|github|source code|live link|open it/.test(q))return {...find(project),text:find(project).links['Live demo']?'Here are the demo, case study and source code.':'This project has a case study and source code. No public demo is listed.'};
+  if(project){
+    const sections=rows.filter(r=>r.project===project && /-\d+$/.test(r.id));
+    const hints={
+      'document-rag-chatbot':[[/extract|ocr|chunk|index|embedd|word doc|parse|pdf page/,1],[/retriev|passage|citat|reference|quote|evidence|source|wrong|hallucinat/,2],[/privacy|cache|limit|secure/,3]],
+      'paypilot-ai':[[/approval|change|version|human/,2],[/payment|webhook|signature/,3],[/stock|polic|limit|backend/,1],[/search|rank|catalog/,0]],
+      'ai-resume-analyzer':[[/scor|weight|match|percentage/,1],[/gemini|coaching/,2],[/parser|pdf/,0]],
+      'meeting-minutes-generator':[[/email|deliver/,3],[/upload|transcri|background/,1],[/judge|draft|model/,2]],
+      'hybrid-llm-hallucination-detection-mitigation':[[/accuracy|evaluat|xgboost|leak/,4],[/correct|risk|mitigat/,2],[/consisten|retriev|evidence/,1],[/latency|speed|calls/,3]],
+      'binance-trading-bot':[[/valid|missing/,1],[/status|error|response/,3],[/order type|market|limit/,2]]
+    };
+    const section=hints[project]?.find(([re])=>re.test(q));
+    if(section && sections[section[1]])return sections[section[1]];
+  }
   const terms=tokens(q).filter(w=>!project||!tokens(find(project).keywords).includes(w));
   const candidates=rows.filter(r=>!r.id.endsWith('-example')&&(!project||r.project===project));
   const scored=candidates.map(r=>{
@@ -66,14 +80,12 @@ export async function generate(question,hit,rows,signal){
   const event=(await stream.text()).split(/\r?\n\r?\n/).find(e=>e.includes('event: complete'));
   const payload=JSON.parse(event.split('data: ')[1]);
   const {answer,ids}=JSON.parse(payload[0]);
-  const passages=rows.filter(r=>r.project===hit.project&&ids.includes(r.id));
-  const evidence=passages.map(r=>r.title+' '+r.text).join(' ');
-  const vocabulary=tokens(evidence);
-  const words=tokens(answer||'');
-  if(!passages.length||words.length<5||words.filter(w=>vocabulary.includes(w)).length/words.length<.65||
-    /https?:|@|unknown|cannot answer|as an ai|password|\bI\b/i.test(answer)||
-    (answer.match(/\d+(?:\.\d+)?/g)||[]).some(n=>!evidence.includes(n)))return null;
-  return {...hit,text:answer,generated:true};
+  // A model response must exactly match a current passage in the selected project.
+  const verified=rows.find(r=>r.id===ids[0] && r.project===hit.project && r.text===answer);
+  if(!verified)return null;
+  if(verified.id===verified.project && hit.id!==hit.project)return null;
+  const selected=verified;
+  return {...selected,generated:true};
 }
 
 export function start(drawer,rows){
@@ -125,7 +137,7 @@ export function start(drawer,rows){
     log.querySelector('.guide-thinking')?.remove();
     const question=el('div','chat-message user',q),node=el('div','chat-message assistant guide-thinking','Searching the portfolio…');
     log.append(question,node);input.value='';form.setAttribute('aria-busy','true');log.scrollTop=log.scrollHeight;
-    const key=previous+'|'+q.toLowerCase(),hit=search(rows,q,previous);
+    const hit=search(rows,q,previous),key=(hit.project||previous)+'|'+q.toLowerCase();
     let result=cache.get(key)||hit;
     if(hit.generate&&!cache.has(key)){
       const timer=setTimeout(()=>ctrl.abort(),12000);
@@ -138,11 +150,11 @@ export function start(drawer,rows){
     if(result.generated||!hit.generate){
       if(cache.size>=30)cache.delete(cache.keys().next().value);
       cache.set(key,result);
-      if(result.generated)cache.set(result.project+'|'+normalize(q),result);
+      
     }
     previous=result.project||'';
     node.classList.remove('guide-thinking');
-    show(node,result,result.generated?'AI answer · check sources':result.project?'From the case study':'From the portfolio');
+    show(node,result,result.generated?'AI-selected case study excerpt':result.project?'From the case study':'From the portfolio');
     suggest(previous);
     log.scrollTop=Math.max(0,question.offsetTop-log.offsetTop-8);
   }

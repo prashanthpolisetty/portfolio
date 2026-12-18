@@ -101,7 +101,7 @@
         {
           "heading": "Keeping a path back to the page",
           "paragraphs": [
-            "I extract PDFs one page at a time with PyMuPDF and keep the filename and page number with the text. For Word documents, I read paragraphs and tables. Images and scanned pages can go through Gemini for optical character recognition.",
+            "I extract PDFs one page at a time with PyMuPDF and keep the filename and page number with the text. For Word documents, I use python-docx to read paragraphs and tables. Images and scanned pages can go through Gemini for optical character recognition.",
             "LangChain splits text into chunks of up to 1,000 characters with 200 characters of overlap. That overlap gives a sentence near a boundary a better chance of staying with its context. MiniLM creates the embeddings locally, and ChromaDB holds the searchable collection for the session."
           ]
         },
