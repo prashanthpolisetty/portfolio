@@ -57,9 +57,9 @@
       sourceUrl: "https://github.com/prashanthpolisetty/PayPilot-AI/blob/main/backend/app/services/policy_engine.py",
       images: [
         {
-          src: '/assets/projects/paypilot-hero.png',
-          alt: 'Graphic from the PayPilot-AI frontend repository assets',
-          caption: 'PayPilot’s agent-assisted shopping concept.'
+          src: '/assets/projects/paypilot-commerce.svg',
+          alt: 'PayPilot’s AI buyer chat next to the empty cart, payment recovery controls and audit timeline',
+          caption: 'PayPilot’s opening screen, rendered from the React app before a shopper adds an item.'
         }
       ]
     },

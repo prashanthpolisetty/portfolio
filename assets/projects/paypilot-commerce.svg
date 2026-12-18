@@ -1,0 +1,416 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<title>PayPilot AI Commerce Agent — initial screen</title>
+<!-- Static React render of prashanthpolisetty/PayPilot-AI frontend at 8ba71dd83ae3fe9b904fe53a39521a05910d21f7. No scripts or backend. -->
+<foreignObject width="1600" height="960"><div xmlns="http://www.w3.org/1999/xhtml" class="snapshot">
+<style><![CDATA[:root {
+  --bg-primary: #0a0d14;
+  --bg-secondary: #121824;
+  --bg-card: #1a2233;
+  --bg-card-hover: #222b40;
+  --accent-blue: #0088ff;
+  --accent-cyan: #00d2ff;
+  --accent-green: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-purple: #8b5cf6;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --border-color: #2e3952;
+  --glass-bg: rgba(18, 24, 36, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.snapshot {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 960px;
+  overflow-x: hidden;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 960px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.nav-metrics {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.metric-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.metric-pill strong {
+  color: var(--accent-cyan);
+}
+
+/* Main Grid */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Chat Section */
+.chat-section {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.messages-container {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-secondary);
+}
+
+/* Custom styled scrollbar for Chat Agent */
+.messages-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.message-bubble.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: #ffffff;
+  border-bottom-right-radius: 2px;
+}
+
+.message-bubble.agent {
+  align-self: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-bottom-left-radius: 2px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chat-input-container {
+  padding: 1rem 1.5rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.prompt-suggestions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.chip-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 210, 255, 0.05);
+}
+
+.input-box-wrapper {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.2);
+}
+
+.send-btn {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #000;
+  font-weight: 600;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.send-btn:hover {
+  opacity: 0.9;
+}
+
+/* Sidebar / Cart & Audit */
+.sidebar-section {
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  gap: 1.5rem;
+  /* No scrollbar here — individual panels handle their own scrolling */
+}
+
+/* Wrap the sidebar's scrollable content area */
+.sidebar-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  padding: 1.5rem;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-secondary);
+}
+
+.sidebar-scroll-inner::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll-inner::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.sidebar-scroll-inner::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.sidebar-scroll-inner::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Audit Trail panel — grows to fill remaining sidebar space */
+.audit-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Audit Timeline Container — scrolls within the panel */
+.timeline-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-card);
+}
+
+.timeline-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.timeline-container::-webkit-scrollbar-track {
+  background: var(--bg-card);
+  border-radius: 3px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.timeline-dot.policy { background: var(--accent-purple); }
+.timeline-dot.approval { background: var(--accent-amber); }
+.timeline-dot.payment { background: var(--accent-green); }
+.timeline-dot.failure { background: var(--accent-red); }
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.timeline-action {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.timeline-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Action Button */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent-green), #059669);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+]]></style>
+<div class="app-container"><header class="navbar"><div class="brand-section"><div class="brand-logo"><span>⚡ Razorpay</span><span style="color:var(--accent-cyan)">Agentic Commerce</span></div><span class="brand-badge">Track 01</span></div><div style="display:flex;gap:0.5rem;align-items:center"><button style="background:var(--accent-cyan);color:#000;border:1px solid var(--border-color);padding:0.45rem 0.9rem;border-radius:6px;cursor:pointer;font-weight:600;font-size:0.85rem">🤖 AI Commerce Agent</button><button style="background:transparent;color:var(--text-secondary);border:1px solid var(--border-color);padding:0.45rem 0.9rem;border-radius:6px;cursor:pointer;font-weight:600;font-size:0.85rem">📈 Merchant Growth Telemetry</button><button style="background:transparent;color:var(--text-secondary);border:1px solid var(--border-color);padding:0.45rem 0.9rem;border-radius:6px;cursor:pointer;font-weight:600;font-size:0.85rem">⚙️ Merchant Admin</button></div><div class="nav-metrics"><div class="metric-pill"><span>Key ID:</span><strong>rzp_test_…</strong></div><div class="metric-pill"><span>Policy Cap:</span><strong style="color:var(--accent-amber)">INR 1,00,000</strong></div><div class="metric-pill" style="border-color:var(--accent-green)"><span style="color:var(--accent-green)">● Engine Online</span></div></div></header><main class="main-content"><div class="chat-section"><div class="chat-header"><div style="display:flex;align-items:center;gap:0.5rem"><span style="font-size:1.2rem">🤖</span><div><div style="font-weight:600;font-size:0.95rem">AI Commerce Agent</div><div style="font-size:0.75rem;color:var(--text-muted)">Powered by Gemini / Groq Tool Calling</div></div></div></div><div class="messages-container"><div class="message-bubble agent"><div style="white-space:pre-wrap">👋 Welcome to Razorpay Agentic Commerce! I am your AI Buyer Agent.
+
+Tell me what you are looking for (e.g., &quot;I need ANC wireless headphones under INR 5,000&quot; or &quot;Show developer laptop under INR 70,000&quot;).</div><div style="font-size:0.7rem;opacity:0.6;margin-top:0.4rem;text-align:right">2:21:41 AM</div></div><div></div></div><div class="chat-input-container"><div class="prompt-suggestions"><button class="chip-btn">I need ANC wireless headphones under INR 5,000.</button><button class="chip-btn">Show laptop under INR 70,000 with upsells.</button><button class="chip-btn">Trigger test failure demo to show recovery.</button></div><form class="input-box-wrapper"><input type="text" class="chat-input" placeholder="Type your natural language request (e.g. &#x27;I need headphones under INR 5,000&#x27;)..." value=""/><button type="submit" class="send-btn">Send</button></form></div></div><aside class="sidebar-section"><div class="sidebar-scroll-inner"><div class="panel-card"><div class="panel-header"><span>🛒 Active Cart &amp; Policy</span><span style="font-size:0.8rem;color:var(--accent-cyan)">Version #1</span></div><div style="color:var(--text-muted);font-size:0.85rem;text-align:center;padding:1rem 0">No items in cart yet. Tell the agent what you want to buy!</div></div><div class="panel-card" style="border-color:rgba(239, 68, 68, 0.3)"><div class="panel-header" style="color:var(--accent-red)"><span>⚠️ Hackathon Graceful Failure Demo</span></div><p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.75rem">Simulate a payment failure in test mode to demonstrate safe state persistence and recovery.</p><button style="width:100%;background:transparent;border:1px solid var(--accent-red);color:var(--accent-red);padding:0.5rem;border-radius:6px;cursor:pointer;font-size:0.85rem">Simulate Payment Failure &amp; Recovery</button></div><div class="panel-card audit-panel" style="flex:1"><div class="panel-header"><span>📜 Audit Trail Timeline</span><span style="font-size:0.75rem;color:var(--text-muted)">0 Events</span></div><div class="timeline-container"><div class="timeline"><div style="color:var(--text-muted);font-size:0.8rem">No events recorded yet.</div></div></div></div></div>  </aside></main></div>
+
+</div></foreignObject></svg>
