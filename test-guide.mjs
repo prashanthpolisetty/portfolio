@@ -21,3 +21,11 @@ mock(hit.text);
 assert.equal((await generate('Explain the RAG chatbot',hit,rows)).text,hit.text);
 console.log('Source validation checks passed');
 for(const [q,id] of [['What is your name?','intro'],['Where is he from?','intro'],['Where did he study?','education'],['Tell me about his family','unknown'],['What can you do?','intro']])assert.equal(search(rows,q).id,id);
+const {start}=await import('./guide.mjs');
+function element(){return {append(){},replaceChildren(){},querySelector:element,removeAttribute(){}}}
+global.document={createElement:element};
+for(const pathname of ['/',...rows.filter(r=>r.project===r.id).map(r=>'/'+r.id)]){
+ global.location={pathname};
+ start(element(),rows);
+}
+console.log('Guide startup passed on all routes');

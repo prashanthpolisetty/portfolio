@@ -125,9 +125,9 @@ export function start(drawer,rows){
   function reset(){
     pending?.abort();pending=null;cache.clear();previous=location.pathname.slice(1);
     log.replaceChildren();
+    const current=rows.find(r=>r.id===previous&&r.project);
     const intro=el('div','guide-welcome');
     intro.append(el('small','',current?'CURRENT PROJECT':'QUICK START'),el('h3','','What would you like to know?'),el('p','','Explore Prashanth’s work, the decisions behind it and the skills he brings to a team.'));
-    const current=rows.find(r=>r.id===previous&&r.project);
     const starters=[current?'How does this project work?':'Why consider Prashanth for a GenAI role?',current?'What are its limitations?':'Which projects show backend skills?','Tell me about his education'];
     starters.forEach(q=>{const b=el('button','',q);b.append(el('span','','↗'));b.onclick=()=>ask(q);intro.append(b)});
     log.append(intro);suggest(previous);input.value='';form.removeAttribute('aria-busy');
