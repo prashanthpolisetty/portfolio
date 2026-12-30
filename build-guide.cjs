@@ -5,7 +5,17 @@ require('./project-details.js');
 const projects = window.PORTFOLIO_PROJECTS;
 const html = fs.readFileSync('index.html','utf8');
 const clean = s => s.replace(/<a\b[^>]*>.*?<\/a>/gs,'').replace(/<[^>]+>/g,' ').replaceAll('&amp;','&').replace(/\s+/g,' ').trim();
-const group = cls => [...html.split('class="'+cls+'">')[1].split('</section>')[0].matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(m=>clean(m[1]));
+// Match a class token even when layout classes are added or reordered.
+function sectionFor(cls) {
+  const tags = html.matchAll(/<[a-z][\w-]*\b[^>]*?\sclass\s*=\s*(["'])(.*?)\1[^>]*>/gi);
+  for (const match of tags) {
+    if (match[2].split(/\s+/).includes(cls)) {
+      return html.slice(match.index + match[0].length).split('</section>')[0];
+    }
+  }
+  throw new Error('Missing portfolio section: .' + cls);
+}
+const group = cls => [...sectionFor(cls).matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(m=>clean(m[1]));
 const records=[];
 function add(id,title,keywords,text,links,project='') {
   records.push({id,title,keywords,text,links,project});
@@ -45,7 +55,7 @@ if(!records.every(r=>r.text && r.title && r.keywords) || !projects.length) throw
 // Keep source fields separate for the chat renderer. The retrieval text stays intact.
 const row = id => records.find(r=>r.id===id);
 function articles(cls) {
-  const section=html.split('class="'+cls+'">')[1].split('</section>')[0];
+  const section=sectionFor(cls);
   return [...section.matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)].map(([,markup])=>{
     const fields=tag=>[...markup.matchAll(new RegExp("<"+tag+"(?: [^>]*)?>(.*?)</"+tag+">","gs"))].map(m=>clean(m[1]));
     return {title:fields('h3')[0],date:fields('time')[0],score:fields('strong')[0],notes:fields('p'),tasks:fields('li'),kind:fields('span')[0]};
