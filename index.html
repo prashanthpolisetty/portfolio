@@ -6,18 +6,20 @@
   <title>Polisetty Prashanth | AI Engineer &amp; Python Developer</title>
   <meta name="description" content="Portfolio of Polisetty Prashanth, an AI engineer and Python developer building retrieval-augmented generation, LLM verification, and backend systems in Hyderabad, India.">
   <meta name="author" content="Polisetty Prashanth">
-  <meta name="theme-color" content="#09090B">
+  <meta name="theme-color" content="#100c0e">
   <meta property="og:title" content="Polisetty Prashanth | AI Engineer &amp; Python Developer">
   <meta property="og:description" content="AI engineering, Generative AI, RAG, and Python backend projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prashanthpolisetty.vercel.app/">
-  <meta property="og:image" content="https://prashanthpolisetty.vercel.app/assets/profile.jpg">
+  <meta property="og:image" content="https://prashanthpolisetty.vercel.app/assets/profile-blue.jpeg">
   <link rel="canonical" href="https://prashanthpolisetty.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/icons/neural-p-fallback.svg" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/anton-latin-400-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/caveat-latin-600-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/inter-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cinematic.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,19 +36,22 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="navbar" id="navbar">
     <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="/#hero" aria-label="Prashanth, back to top">Prashanth<span>.</span></a>
+      <a class="brand" href="/#hero" title="Prashanth, back to top"><span class="brand-monogram">PP</span><span class="brand-title">AI Engineer<br>Python Developer</span></a>
       <button class="nav-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
       </button>
       <div class="nav-links" id="navLinks">
         <a href="/#hero" class="nav-link active">Home</a>
-        <a href="/#projects" class="nav-link">Projects</a>
-        <a href="/#experience" class="nav-link">Experience</a>
         <a href="/#about" class="nav-link">About</a>
+        <a href="/#experience" class="nav-link">Experience</a>
+        <a href="/#projects" class="nav-link">Projects</a>
+        <a href="/#skills" class="nav-link">Skills</a>
+        <a href="/#education" class="nav-link">Journey</a>
         <a href="/#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-actions">
-        <a class="nav-cv" href="/Prashanth_Polisetty_Resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
+        <a class="nav-cv" href="/Prashanth_Polisetty_Resume.pdf" target="_blank" rel="noopener">View Resume <span aria-hidden="true">↗</span></a>
+        <a class="availability" href="/#contact"><span></span>Open to work</a>
         <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
           <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
         </button>
@@ -56,29 +61,83 @@
 
   <main id="main-content">
     <section class="hero" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="availability"><span></span>Open to internships &amp; full-time roles</div>
-          <h1>Hi, I'm Prashanth.</h1>
-          <p class="hero-role">AI Engineer &amp; Python Developer</p>
-          <p class="hero-description">I build Python applications that check AI answers against evidence, search documents and turn meeting recordings into action items.</p>
-          <p class="hero-meta">Final-year CSE (AI &amp; ML) student · Hyderabad, India</p>
+      <div class="hero-grid" aria-label="Introduction">
+        <svg class="hero-word" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ink" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#ff4843"/>
+              <stop offset="1" stop-color="#a30f1c"/>
+            </linearGradient>
+            <text id="title-type" x="0" y="286" textLength="1200" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+          </defs>
+          <use href="#title-type" class="wire"/>
+          <use href="#title-type" class="ink" fill="url(#ink)"/>
+        </svg>
+
+        <div class="hero-left">
+          <p class="hero-kicker">Hello, I'm</p>
+          <h1><span>Polisetty</span> <strong>Prashanth</strong></h1>
+          <p class="hero-role">AI Engineer <i></i> Python Developer</p>
+          <p class="hero-description">I build AI tools that check facts, search documents and automate everyday work.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">View My Work <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="/Prashanth_Polisetty_Resume.pdf" download>Download Resume ↓</a>
-          </div>
-          <div class="social-links" aria-label="Professional profiles">
-            <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-            <a href="mailto:polisheetyprashanth246@gmail.com">Email</a>
+            <a class="button button-primary" href="#projects">
+              View My Work
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button-secondary" href="/Prashanth_Polisetty_Resume.pdf" download>
+              Download Resume
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            </a>
           </div>
         </div>
-        <div class="hero-portrait">
-          <div class="portrait-frame">
-            <img src="/assets/profile.jpg" alt="Portrait of Polisetty Prashanth" width="720" height="1600" fetchpriority="high">
-          </div>
-          <div class="portrait-caption"><span>Hyderabad, India</span><span>AI / ML · 2027</span></div>
+
+        <button class="neural-p" type="button" aria-label="Activate the P-shaped neural network" title="Activate neural network">
+          <span class="neural-fallback" aria-hidden="true"></span>
+          <canvas aria-hidden="true"></canvas>
+        </button>
+
+        <aside class="hero-stats" aria-label="Portfolio highlights">
+          <a href="#projects"><strong>06</strong><span>Projects built</span></a>
+          <a href="#experience"><strong>02</strong><span>Internships</span></a>
+          <a href="#education"><strong>8.31</strong><span>CGPA / 10</span></a>
+        </aside>
+        <div class="social-links" aria-label="Professional profiles">
+          <a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 7.19c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+          <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://leetcode.com/u/polisetty_prashanth/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5 9 10l-3 3a4.24 4.24 0 0 0 6 6l2-2M10.5 18.5 13 21l3-3M8 15h8"/><path d="m14 3-2 2"/></svg></a>
+          <a href="mailto:polisheetyprashanth246@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+        <a class="scroll-cue" href="#about"><span>Scroll to explore</span><i></i></a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-heading"><div><h2>Background <em>&amp; approach.</em></h2>
+          <dl class="about-facts">
+            <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+            <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; ML)</dd></div>
+            <div><dt>Graduating</dt><dd>2027</dd></div>
+            <div><dt>Open to</dt><dd>Internships &amp; full-time roles</dd></div>
+          </dl></div></div>
+        <div class="about-copy">
+          <p>I’m a final-year computer science student at NGIT in Hyderabad. My research began with a question about language models. <strong>If a model gives the same answer five times, how do we know it’s right?</strong></p>
+          <p>In my final-year project, I use retrieved evidence to check individual claims. In PayPilot, I put the decision to approve a payment in the buyer’s hands. Both projects taught me where a model needs a second check.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="experience">
+      <div class="container">
+        <div class="section-heading"><div><h2>My <em>experience.</em></h2></div></div>
+        <svg class="journey-line" viewBox="0 0 900 92" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 80 L150 62 L450 24 L750 46 L900 8"/>
+          <circle cx="150" cy="62" r="7"/><circle cx="450" cy="24" r="7"/><circle cx="750" cy="46" r="7"/>
+        </svg>
+        <div class="timeline journey-list">
+          <article class="timeline-item"><time>2023</time><div><h3>Industrial Engineering Trainee</h3><p class="timeline-company">Tata Advanced Systems Limited · Hyderabad</p><p>Industrial training involving precision tooling and structural quality work under the CITD program.</p></div></article>
+          <article class="timeline-item"><time>May – Jun 2025</time><div><h3>Machine Learning Intern</h3><p class="timeline-company">Unified Mentor · Remote, India</p><ul><li>Built regression pipelines in Python and Scikit-Learn for house-price and mobile-phone-price prediction.</li><li>Performed EDA, missing-value handling, feature engineering and data scaling.</li></ul></div></article>
+          <article class="timeline-item"><time>Jul – Oct 2026</time><div><h3>AI/ML Intern</h3><p class="timeline-company">VRITTIFY AI · Hyderabad, India</p><ul><li>Supported the AI team with product research, development and day-to-day operations.</li></ul><a class="inline-link" href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View experience letter</a></div></article>
         </div>
       </div>
     </section>
@@ -86,7 +145,7 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-heading">
-          <div><span class="eyebrow">Selected work</span><h2>Featured Projects</h2></div>
+          <div><h2>Things I've <em>built.</em></h2></div>
           <p>Explore the decisions behind each project, follow a worked example or try a live demo.</p>
         </div>
         <div class="project-filters" role="group" aria-label="Filter projects">
@@ -97,7 +156,15 @@
           <button class="filter-button" type="button" data-filter="backend" aria-pressed="false">Backend &amp; Full Stack</button>
         </div>
 
-        <div class="project-grid">
+        <div class="project-stage">
+          <div class="project-controls" hidden>
+            <button type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" class="rotation" aria-label="Pause automatic rotation" title="Pause automatic rotation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+          </div>
+        <div class="project-grid" role="region" aria-label="Selected projects">
           <article class="project-card featured" data-category="genai ml" data-project-slug="hybrid-llm-hallucination-detection-mitigation">
             <div class="project-visual architecture-preview" aria-label="Hallucination detection pipeline architecture">
               <div class="arch-row"><span>User question</span><i></i><span>LLM response</span><i></i><span>Atomic claims</span></div>
@@ -169,33 +236,13 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-tinted" id="experience">
-      <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Career</span><h2>Experience</h2></div></div>
-        <div class="timeline">
-          <article class="timeline-item"><time>Jul 2026 – Oct 2026</time><div><h3>AI/ML Intern</h3><p class="timeline-company">VRITTIFY AI · Hyderabad, India</p><ul><li>Supported the AI team with product research, development and day-to-day operations.</li></ul><a class="inline-link" href="/EXPERIENCE%20LETTER%20-%20VRITTIFY%20AI@%20Polisetty%20Prashanth.pdf" target="_blank" rel="noopener noreferrer">View experience letter</a></div></article>
-          <article class="timeline-item"><time>May 2025 – Jun 2025</time><div><h3>Machine Learning Intern</h3><p class="timeline-company">Unified Mentor · Remote, India</p><ul><li>Built regression pipelines in Python and Scikit-Learn for house-price and mobile-phone-price prediction.</li><li>Performed EDA, missing-value handling, feature engineering and data scaling.</li></ul></div></article>
-          <article class="timeline-item"><time>2023</time><div><h3>Industrial Engineering Trainee</h3><p class="timeline-company">Tata Advanced Systems Limited · Hyderabad</p><p>Industrial training involving precision tooling and structural quality work under the CITD program.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="section-heading"><div><span class="eyebrow">About</span><h2>How I approach<br>AI reliability</h2></div></div>
-        <div class="about-copy">
-          <p>I’m a final-year computer science student at NGIT in Hyderabad. My research began with a question about language models. If a model gives the same answer five times, how do we know it’s right?</p>
-          <p>In my final-year project, I use retrieved evidence to check individual claims. In PayPilot, I put the decision to approve a payment in the buyer’s hands. Both projects taught me where a model needs a second check.</p>
         </div>
       </div>
     </section>
 
     <section class="section section-tinted" id="skills">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">Technical expertise</span><h2>Skills &amp; tools</h2></div></div>
+        <div class="section-heading"><div><h2>The <em>toolkit.</em></h2></div></div>
         <div class="skills-grid">
           <article><span>01</span><h3>Generative AI &amp; LLMs</h3><p>LangChain · CrewAI · Gemini · Llama · RAG · Embeddings · Semantic Search · Prompt Engineering · NLI</p></article>
           <article><span>02</span><h3>Machine Learning</h3><p>Scikit-Learn · XGBoost · Pandas · NumPy · Feature Engineering · Model Evaluation</p></article>
@@ -210,15 +257,18 @@
     <section class="section" id="education">
       <div class="container education-grid">
         <div>
-          <div class="section-heading"><div><span class="eyebrow">Education</span><h2>Academic background</h2></div></div>
-          <div class="education-list">
+          <div class="section-heading"><div><h2>My <em>journey.</em></h2></div></div>
+          <svg class="journey-line" viewBox="0 0 900 92" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 80 L150 62 L450 24 L750 46 L900 8"/>
+            <circle cx="150" cy="62" r="7"/><circle cx="450" cy="24" r="7"/><circle cx="750" cy="46" r="7"/>
+          </svg>
+          <div class="education-list journey-list">
             <article><time>2024 – 2027</time><div><h3>B.Tech CSE (AI &amp; ML)</h3><p>Neil Gogte Institute of Technology</p><strong>CGPA 8.31 / 10</strong></div></article>
             <article><time>2020 – 2024</time><div><h3>Diploma in Tool &amp; Die Making</h3><p>Central Institute of Tool Design</p><strong>74.15%</strong></div></article>
             <article><time>2020</time><div><h3>Secondary Education</h3><p>Navodaya High School</p><strong>CGPA 9.8 / 10</strong></div></article>
           </div>
         </div>
         <aside class="certifications">
-          <span class="eyebrow">Credentials</span>
           <h2>Certifications</h2>
           <article><span>Job simulation</span><h3>Forage × Tata</h3><p>Enterprise data workflows with Python and GenAI · Jun 2026</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7502746562004180993/" target="_blank" rel="noopener noreferrer">View completion post</a></article>
           <article><span>Online course · 2024</span><h3>Mobile App Development</h3><p>Android app development with Kotlin</p></article>
@@ -240,9 +290,8 @@
       <div class="container">
         <div class="contact-grid">
           <div>
-            <span class="eyebrow">Contact</span>
-            <h2>Let's work together.</h2>
-            <p>I'm currently exploring internship and early-career opportunities in AI engineering, Generative AI and software development.</p>
+            <h2>Let's build<br><em>together.</em></h2>
+            <p>I'm currently open to internships, full-time opportunities and collaborations in AI engineering and software development.</p>
             <div class="contact-details">
               <a href="mailto:polisheetyprashanth246@gmail.com"><span>Email</span>polisheetyprashanth246@gmail.com</a>
               <a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Polisetty Prashanth</a>
@@ -250,6 +299,7 @@
               <p><span>Location</span>Hyderabad, Telangana, India</p>
             </div>
           </div>
+          <canvas class="particle-globe" width="500" height="500" aria-hidden="true"></canvas>
           <form class="contact-form" id="contactForm">
             <label>Name<input type="text" id="name" name="name" autocomplete="name" required></label>
             <label>Email<input type="email" id="email" name="email" autocomplete="email" required></label>
@@ -265,11 +315,14 @@
   </main>
 
   <footer>
+    <svg class="signature" viewBox="0 0 1200 140" aria-hidden="true">
+      <text x="4" y="130" textLength="1192" lengthAdjust="spacingAndGlyphs">POLISETTY PRASHANTH</text>
+    </svg>
     <div class="container footer-inner"><span>© 2026 Polisetty Prashanth</span><div><a href="https://github.com/prashanthpolisetty" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/polisetty-prashanth-5440b5298" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/#hero">Back to top ↑</a></div></div>
   </footer>
 
   <div class="portfolio-tools">
-  <button class="assistant-trigger" id="aiTrigger" type="button" aria-controls="aiDrawer" aria-expanded="false"><span aria-hidden="true">✦</span> Ask Prashanth <small>AI</small></button>
+  <button class="assistant-trigger" id="aiTrigger" type="button" aria-label="Ask Prashanth" aria-controls="aiDrawer" aria-expanded="false"><span aria-hidden="true">✦</span> Ask Prashanth <small>AI</small></button>
   <aside class="assistant-drawer" id="aiDrawer" role="dialog" aria-label="Ask Prashanth" aria-hidden="true" inert>
     <header><b class="guide-mark" aria-hidden="true">✦</b><div><span>Ask Prashanth</span><small>AI portfolio guide</small></div>
       <button id="guideReset" type="button" aria-label="Clear conversation" title="Clear conversation">↻</button><button id="aiClose" type="button" aria-label="Close assistant">×</button></header>
@@ -289,7 +342,6 @@
     </div>
   </dialog>
 
-  <script src="/project-details.js"></script>
-  <script src="/app.js"></script>
+  <script defer src="/app.js"></script>
 </body>
 </html>
