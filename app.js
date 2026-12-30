@@ -32,12 +32,23 @@
         const open = toggle.classList.toggle('open');
         links.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+          window.setTimeout(() => links.querySelector('a')?.focus(), 50);
+        }
       });
       links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
         toggle.classList.remove('open');
         links.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
       }));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && links.classList.contains('open')) {
+          toggle.classList.remove('open');
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
     }
 
     if ('IntersectionObserver' in window) {
@@ -52,7 +63,7 @@
           if (observers.get(entry.target.id)) observers.get(entry.target.id).classList.add('active');
         });
       }, { rootMargin: '-40% 0px -55% 0px' });
-      ['hero', 'projects', 'experience', 'about', 'contact'].forEach((id) => {
+      ['hero', 'about', 'experience', 'projects', 'skills', 'contact'].forEach((id) => {
         const section = document.getElementById(id);
         if (section) observer.observe(section);
       });
@@ -63,7 +74,7 @@
     const button = document.getElementById('themeToggle');
     if (!button) return;
     const saved = localStorage.getItem('portfolio-theme');
-    const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    const preferred = 'dark';
     const apply = (theme) => {
       if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
       else document.documentElement.removeAttribute('data-theme');
@@ -151,6 +162,8 @@
     const input = document.getElementById('terminalInput');
     const output = document.getElementById('terminalOutput');
     if (!trigger || !dialog || !close || !input || !output) return;
+    const history = [];
+    let historyIndex = 0;
 
     const open = () => {
       if (!dialog.open) dialog.showModal();
@@ -179,11 +192,27 @@
       contact: '<a href="mailto:polisheetyprashanth246@gmail.com">polisheetyprashanth246@gmail.com</a>'
     };
     input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowUp') {
+        if (!history.length) return;
+        historyIndex = Math.max(0, historyIndex - 1);
+        input.value = history[historyIndex];
+        event.preventDefault();
+        return;
+      }
+      if (event.key === 'ArrowDown') {
+        if (!history.length) return;
+        historyIndex = Math.min(history.length, historyIndex + 1);
+        input.value = historyIndex === history.length ? '' : history[historyIndex];
+        event.preventDefault();
+        return;
+      }
       if (event.key !== 'Enter') return;
       const rawCommand = input.value.trim();
       const command = rawCommand.toLowerCase();
       input.value = '';
       if (!command) return;
+      history.push(rawCommand);
+      historyIndex = history.length;
       const prompt = document.createElement('div');
       prompt.textContent = `$ ${rawCommand}`;
       output.appendChild(prompt);
